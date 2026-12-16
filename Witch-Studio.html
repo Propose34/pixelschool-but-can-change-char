@@ -1,0 +1,1345 @@
+<!doctype html>
+<html lang="th">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pixel School • Witch Studio</title>
+  <style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 25% 10%, #483156, transparent 65%), #201a36;
+  color: #fff2d8;
+  font:
+    16px/1.45 Tahoma,
+    sans-serif;
+  min-height: 100vh;
+}
+main {
+  max-width: 1260px;
+  margin: auto;
+  padding: clamp(12px, 3vw, 38px);
+}
+header,
+section,
+.row,
+.tools,
+.opts,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+header {
+  margin-bottom: 21px;
+}
+h1 {
+  font:
+    bold clamp(25px, 3vw, 37px) Georgia,
+    serif;
+  letter-spacing: -1px;
+  margin: 3px 0;
+}
+small {
+  font: bold 11px Tahoma;
+  letter-spacing: 2px;
+  color: #f0be7d;
+}
+.brand {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+}
+.brand span {
+  font: 37px Georgia;
+  color: #ffdb8e;
+  text-shadow: 0 0 20px #fd9758;
+}
+button {
+  cursor: pointer;
+  font: inherit;
+  font-weight: bold;
+  border: 1px solid #715580;
+  background: #423356;
+  color: #ffeac7;
+  border-radius: 9px;
+  padding: 9px 13px;
+  touch-action: manipulation;
+}
+button:hover {
+  filter: brightness(1.1);
+}
+button:active {
+  transform: translateY(2px);
+}
+button:focus-visible {
+  outline: 3px solid #ef9449;
+}
+section {
+  align-items: stretch;
+  gap: 20px;
+}
+.stage {
+  width: 64%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #302442;
+  border: 1px solid #785570;
+  box-shadow: 0 6px #161325;
+  padding: 12px;
+  border-radius: 18px;
+}
+canvas {
+  image-rendering: pixelated;
+  display: block;
+}
+#room {
+  width: 100%;
+  border-radius: 9px;
+  touch-action: none;
+  outline: none;
+  cursor: crosshair;
+}
+.tools {
+  padding: 13px 3px 2px;
+  flex-wrap: wrap;
+}
+.tools button {
+  padding: 7px 12px;
+}
+#sit {
+  background: #ffce83;
+  border: 1px solid #ffc279;
+  color: #452442;
+  flex: 1;
+}
+.pad {
+  display: flex;
+  gap: 4px;
+}
+.pad button {
+  font: 20px Arial;
+  touch-action: none;
+  user-select: none;
+}
+aside {
+  flex: 1;
+  min-width: 330px;
+  background: #fff2da;
+  color: #442940;
+  border-radius: 18px;
+  border: 3px solid #dea277;
+  padding: 18px 21px;
+  box-shadow: 0 6px #8b4e60;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 12px;
+}
+h2 {
+  font-size: 21px;
+  margin: 0;
+}
+aside button {
+  background: #f6dfc8;
+  border: 2px solid #ebc7aa;
+  color: #52314e;
+  padding: 4px;
+}
+.opts {
+  gap: 6px;
+}
+.opts button {
+  width: 20%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.opts canvas {
+  width: 100%;
+  max-width: 68px;
+}
+aside button[aria-pressed="true"] {
+  background: #ffe3a1;
+  border-color: #98518b;
+  box-shadow: inset 0 0 0 2px #fff5d5;
+}
+.row b {
+  font-size: 15px;
+}
+.row span {
+  font-size: 14px;
+  color: #875470;
+}
+.group .row {
+  margin-bottom: 6px;
+}
+#skin i {
+  height: 25px;
+  width: 100%;
+  border-radius: 4px;
+  box-shadow: inset 0 -4px #52203a21;
+}
+#reset {
+  font-size: 14px;
+  background: transparent;
+  border: 0;
+  text-decoration: underline;
+}
+.access button {
+  flex: 1;
+  padding: 8px;
+  font-size: 14px;
+}
+.access button[aria-pressed="true"]:before {
+  content: "✓  ";
+}
+footer {
+  font-size: 14px;
+  color: #e5cadd;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+#note {
+  color: #ffe2a2;
+}
+@media (max-width: 940px) {
+  section {
+    display: block;
+  }
+  .stage {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+  aside {
+    min-width: 0;
+  }
+  .tools {
+    gap: 6px;
+  }
+  .tools button {
+    padding: 6px 9px;
+  }
+  header button {
+    font-size: 13px;
+    padding: 8px;
+  }
+  small {
+    font-size: 9px;
+  }
+  .brand {
+    gap: 6px;
+  }
+  .brand span {
+    font-size: 24px;
+  }
+  #note {
+    order: -1;
+  }
+}
+.export {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 5px;
+}
+@media (max-width: 520px) {
+  .export {
+    width: 120px;
+  }
+  header {
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: 22px;
+  }
+  .stage {
+    padding: 6px;
+  }
+  .pad button {
+    padding: 5px 7px;
+  }
+  .tools {
+    font-size: 13px;
+  }
+}
+@media (min-width: 941px) and (max-height: 800px) {
+  main {
+    max-width: 1160px;
+    padding: 12px 24px;
+  }
+  header {
+    margin-bottom: 10px;
+  }
+  footer {
+    margin-top: 14px;
+  }
+  h1 {
+    font-size: 29px;
+  }
+  aside {
+    padding: 14px 18px;
+    gap: 9px;
+  }
+}
+
+</style>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <span>✦</span>
+          <div>
+            <small>PIXEL SCHOOL &nbsp; / &nbsp; MAGIC ACADEMY</small>
+            <h1>Witch Studio</h1>
+          </div>
+        </div>
+        <div class="export">
+          <button id="sheet">↓ Sprite Sheet</button> <button id="save">↓ PNG</button>
+        </div>
+      </header>
+      <section>
+        <div class="stage">
+          <canvas
+            id="room"
+            width="360"
+            height="252"
+            tabindex="0"
+            aria-label="ห้องแต่งตัว เดินด้วยปุ่มลูกศรหรือแตะพื้น"
+          ></canvas>
+          <div class="tools">
+            <div class="pad">
+              <button data-dir="1">←</button><button data-dir="3">↑</button><button data-dir="0">↓</button
+              ><button data-dir="2">→</button>
+            </div>
+            <button id="sit">นั่งเก้าอี้ · E</button><button id="zoom">ขยายตัว</button>
+          </div>
+        </div>
+        <aside>
+          <div class="row">
+            <h2>ตู้เสื้อผ้า</h2>
+            <button id="reset">กลับชุดเดิม</button>
+          </div>
+          <div class="group">
+            <div class="row"><b>สีผิว</b><span id="skinName"></span></div>
+            <div id="skin" class="opts"></div>
+          </div>
+          <div class="group">
+            <div class="row"><b>ทรงผม</b><span id="hairName"></span></div>
+            <div id="hair" class="opts"></div>
+          </div>
+          <div class="group">
+            <div class="row"><b>ชุดและกางเกง</b><span id="suitName"></span></div>
+            <div id="suit" class="opts"></div>
+          </div>
+          <div class="row access">
+            <button id="hat">หมวกแม่มด</button><button id="glasses">แว่นกลม</button
+            ><button id="random">สุ่มลุค</button>
+          </div>
+        </aside>
+      </section>
+      <footer>
+        <span
+          >เดินด้วย WASD / ลูกศร หรือแตะพื้น &nbsp; · &nbsp; แตะเก้าอี้เพื่อนั่ง &nbsp; · &nbsp; Esc
+          เพื่อลุก</span
+        ><span id="note" aria-live="polite"></span>
+      </footer>
+    </main>
+    <script>
+"use strict";
+// Shared pixel drawing primitives. Colors are hex values without #.
+function surface(w, h) {
+  let a = document.createElement("canvas");
+  a.width = w;
+  a.height = h;
+  return a;
+}
+let c,
+  mirror = false;
+function r(x, y, w, h, col) {
+  c.fillStyle = "#" + col;
+  c.fillRect(Math.round(mirror ? 1 - x - w : x), Math.round(y), w, h);
+}
+function line(x, y, X, Y, col) {
+  let n = Math.max(Math.abs(X - x), Math.abs(Y - y), 1);
+  for (let i = 0; i <= n; i++) r(x + ((X - x) * i) / n, y + ((Y - y) * i) / n, 1, 1, col);
+}
+function poly(col, ...a) {
+  let yy = a.filter((_, i) => i % 2);
+  for (let y = Math.min(...yy); y <= Math.max(...yy); y++) {
+    let hits = [];
+    for (let i = 0; i < a.length; i += 2) {
+      let j = (i + 2) % a.length,
+        x = a[i],
+        v = a[i + 1],
+        X = a[j],
+        V = a[j + 1];
+      if ((v <= y && V > y) || (V <= y && v > y)) hits.push(x + ((X - x) * (y - v)) / (V - v));
+    }
+    hits.sort((a, b) => a - b);
+    for (let j = 0; j < hits.length; j += 2) {
+      let l = Math.round(hits[j]);
+      r(l, y, Math.round(hits[j + 1]) - l + 1, 1, col);
+    }
+  }
+  for (let j = 0; j < a.length; j += 2)
+    line(a[j], a[j + 1], a[(j + 2) % a.length], a[(j + 3) % a.length], col);
+}
+function oval(x, y, w, h, col) {
+  for (let i = -h; i <= h; i++) {
+    let z = Math.floor(w * Math.sqrt(1 - (i * i) / (h + 0.25) ** 2));
+    r(x - z, y + i, z * 2 + 1, 1, col);
+  }
+}
+function gem(x, y, n, a, b) {
+  poly(a, x, y - n, x + n, y, x, y + n, x - n, y);
+  line(x - n + 1, y, x, y - n + 1, b);
+  r(x - 1, y - 1, 2, 2, "fff6cb");
+}
+const I = "291b37",
+  W = "fff6db",
+  G = "efac56",
+  Y = "ffda80",
+  P = "4f345b",
+  D = "362343",
+  L = "795074";
+function rect(x, y, w, h, ...colors) {
+  for (let k of colors) {
+    r(x++, y++, w, h, k);
+    w -= 2;
+    h -= 2;
+  }
+}
+
+</script>
+    <script>
+"use strict";
+// Character palettes and layered renderer. Requires pixels.js only.
+const skins = [
+  "ffe3ca f5ba9f d98781",
+  "ffd09d e79b72 c76a5b",
+  "e7a373 bf7053 984654",
+  "bc7454 93483e 693342",
+  "804436 602e32 482134",
+].map((s) => s.split(" "));
+const hairs = [
+  "695064 a38489 dab6a9 ffe2bb",
+  "702c39 b34444 ec8053 ffbc76",
+  "332346 523563 87528c c180af",
+  "855137 d79151 ffc86a ffe89f",
+  "3c325e 6960a0 a49bd4 e2d6ff",
+].map((s) => s.split(" "));
+const suits = [
+  "362344 4e345e 74517c e8a451",
+  "133344 205766 358e88 f7c264",
+  "55213d 8f3050 c44960 f8c795",
+  "263359 385487 6088bb bde5ec",
+  "57384a 875743 b87948 93e3b5",
+].map((s) => s.split(" "));
+const base = () => ({ skin: 1, hair: 0, suit: 0, hat: true, glasses: true });
+
+// Origin: horizontal center, feet. Direction: 0 front, 1 left, 2 right, 3 back.
+// Use phase -1 for idle or 0..7 for walking. Sitting overrides walking.
+function witch(g, x, y, o, dir = 0, phase = -1, sitting = false, bob = 0) {
+  c = g;
+  c.save();
+  c.translate(Math.round(x), Math.round(y) - 63);
+  let side = dir === 1 || dir === 2,
+    back = dir === 3,
+    walk = phase >= 0 && !sitting,
+    f = walk ? Math.floor(phase) % 8 : 0;
+  mirror = dir === 1;
+  let [skin, shade, blush] = skins[o.skin],
+    [hd, hm, hl, hi] = hairs[o.hair],
+    [a, b, l, t] = suits[o.suit],
+    n = o.hair,
+    q = o.suit;
+  let swing = [0, 2, 3, 2, 0, -2, -3, -2][f],
+    lift = [0, 1, 1, 0, 0, 0, 0, 0],
+    up = walk ? [0, -1, 0, 1, 0, -1, 0, 1][f] : sitting ? 1 : bob;
+  function boot(cx, cy, k) {
+    let trouser = ["443046", "25334c", "632a43", "253254", "5c433a"][q];
+    r(cx - 3, cy - 9, 7, 10, I);
+    r(cx - 2, cy - 9, 5, 6, trouser);
+    r(cx - 2, cy - 8, 2, 3, l);
+    let dx = side ? 2 : back ? 0 : k;
+    r(cx - 3 + dx, cy - 3, 7, 4, I);
+    r(cx - 2 + dx, cy - 3, 5, 3, q === 3 ? "59435c" : "603948");
+    r(cx - 2 + dx, cy - 3, 3, 1, "a26657");
+    r(cx - 2, cy - 5, 5, 1, q === 4 ? Y : "99604a");
+  }
+  for (let k of [-1, 1]) {
+    let step = k * swing,
+      idx = (f + (k < 0 ? 4 : 0)) % 8,
+      xx = side ? (walk ? [0, 3, 6, 3, 0, -3, -6, -3][idx] : k) : k * 4,
+      yy = sitting ? 58 : 62 - (walk ? [3, 2, 0, 0, 0, 0, 0, 2][idx] : 0);
+    if (walk && side) {
+      poly(I, -3, 48, 3, 48, xx + 3, yy - 3, xx - 3, yy - 3);
+      line(0, 49, xx, yy - 4, b);
+    }
+    if (sitting && side) {
+      rect(0, 47, 11, 6, I, a, l);
+    }
+    if (sitting) {
+      xx = side ? 9 : k * 5;
+      r(xx - 4, 48, 9, 6, I);
+      r(xx - 3, 49, 7, 4, l);
+    }
+    boot(xx, yy, k);
+  }
+  c.translate(0, up);
+  function locks() {
+    if (n === 1) {
+      for (let k of [-1, 1]) {
+        oval(k * 12, 26, 6, 6, I);
+        oval(k * 12, 26, 5, 5, hm);
+        oval(k * 12 - 1, 24, 3, 2, hl);
+        r(k * 12 - 2, 28, 5, 2, hd);
+      }
+    }
+    if (n === 2 || n === 3) {
+      for (let k of [-1, 1]) {
+        let z = side ? -10 : k * 11;
+        poly(I, z - 4, 30, z + 4, 30, z + 5, 45, z + 3, 49, z - 4, 47, z - 5, 40);
+        poly(hd, z - 3, 32, z + 3, 31, z + 4, 44, z + 2, 47, z - 3, 46, z - 4, 39);
+        line(z - 2, 34, z - 2, 44, hm);
+        if (n === 3) {
+          for (let j = 0; j < 4; j++) {
+            oval(z, 36 + j * 3, 3, 2, hm);
+            line(z - 2, 35 + j * 3, z, 37 + j * 3, hl);
+          }
+          r(z - 2, 46, 5, 2, b);
+        }
+      }
+    }
+    if (n === 0) {
+      oval(side ? -9 : 0, 36, side ? 5 : 12, 6, I);
+      oval(side ? -9 : 0, 36, side ? 4 : 11, 5, hm);
+    }
+  }
+  locks();
+  function arm(k) {
+    let z = side ? -1 : k * 9,
+      hand = side ? (sitting ? 7 : -swing) : sitting ? k * 7 : k * 11,
+      dy = sitting ? -2 : side ? 0 : Math.round(k * swing * 0.6);
+    oval(hand, 50 + dy, 3, 3, I);
+    oval(hand, 50 + dy, 2, 2, shade);
+    r(hand - 1, 49 + dy, 2, 2, skin);
+    poly(I, z - 3, 39, z + 2, 39, hand + 4, 47 + dy, hand + 2, 50 + dy, hand - 4, 48 + dy);
+    poly(b, z - 2, 40, z + 1, 40, hand + 3, 46 + dy, hand + 2, 49 + dy, hand - 3, 47 + dy);
+    line(z - 1, 41, hand - 2, 45 + dy, l);
+    line(hand - 3, 46 + dy, hand + 2, 48 + dy, t);
+    r(hand - 1, 47 + dy, 2, 1, Y);
+  }
+  if (!side && !sitting) {
+    arm(-1);
+    arm(1);
+  }
+  let m = sitting ? 52 : q === 1 || q === 4 ? 51 : q === 3 ? 54 : 57,
+    wide = sitting ? 11 : q === 2 ? 13 : q === 4 ? 8 : 10;
+  poly(I, -8, 38, 7, 38, 8, 46, wide, m - 1, 5, m + 1, -5, m + 1, -wide, m - 1, -7, 46);
+  poly(a, -7, 39, 6, 39, 7, 46, wide - 1, m - 2, 5, m, -5, m, -wide + 1, m - 2, -6, 46);
+  for (let k of [-1, 1]) {
+    poly(b, k, 41, k * 6, 40, k * 6, 46, k * (wide - 2), m - 2, k * 4, m - 1);
+    line(k * 6, 45, k * (wide - 2), m - 3, l);
+    line(k * 3, m - 1, k * (wide - 1), m - 2, t);
+    if (!back && !side) {
+      line(k * 7, 41, 0, 46, t);
+      line(k, 46, k * 3, m - 1, t);
+      r(k * 5, m - 4, 1, 2, t);
+    }
+  }
+  if (!side && !back) {
+    poly(W, -4, 39, 4, 39, 0, 45);
+    line(-5, 40, -1, 45, l);
+    line(5, 40, 1, 45, l);
+  }
+  if (q === 1 || q === 4) {
+    r(-7, 46, 15, 3, "492633");
+    r(-1, 46, 4, 3, Y);
+    r(0, 47, 2, 1, I);
+    r(-6, 49, 4, 2, "bb7644");
+  }
+  if (q === 2) {
+    r(-7, 47, 15, 2, "ffe1af");
+    for (let j = -8; j <= 8; j += 4) r(j, m - 3, 2, 1, W);
+  }
+  if (q === 3) {
+    r(-6, 41, 13, 3, "b6eefa");
+    r(-6, 44, 3, 7, "92c9ea");
+    r(-6, 48, 3, 1, W);
+  }
+  if (back) {
+    poly(t, -7, 39, 7, 39, 0, 46);
+    poly(l, -6, 39, 6, 39, 0, 44);
+    gem(0, 49, 2, t, W);
+  }
+  if (side) arm(1);
+  else if (sitting) {
+    arm(-1);
+    arm(1);
+  }
+  c.translate(0, walk || sitting ? 0 : bob);
+  oval(0, 30, 14, 11, I);
+  oval(0, 29, 13, 11, hd);
+  oval(0, 27, 12, 9, hm);
+  oval(-2, 25, 9, 5, hl);
+  if (!back) {
+    let xx = side ? 4 : 0;
+    oval(xx, 32, side ? 9 : 11, 8, I);
+    oval(xx, 32, side ? 8 : 10, 7, shade);
+    oval(xx, 33, side ? 8 : 9, 6, skin);
+    if (side) {
+      r(12, 33, 3, 2, I);
+      r(12, 33, 2, 1, skin);
+    }
+    for (let v of side ? [7] : [-5, 5]) {
+      oval(v, 35, 2, 1, blush);
+      r(v - 1, 30, 3, 5, I);
+      r(v - 2, 30, 4, 1, D);
+      r(v, 33, 1, 2, "8c4e48");
+      r(v - 1, 31, 1, 1, W);
+      if (o.glasses) {
+        for (let k of [-1, 1]) {
+          r(v - 2, 32 + k * 4, 5, 1, D);
+          r(v + k * 4, 30, 1, 5, D);
+          r(v + k * 3, 29, 1, 1, D);
+          r(v + k * 3, 35, 1, 1, D);
+        }
+        r(v - 3, 31, 1, 2, W);
+        r(v - 2, 30, 1, 1, W);
+      }
+    }
+    if (o.glasses) r(side ? -2 : -1, 31, side ? 6 : 3, 1, I);
+    r(side ? 10 : -1, 37, side ? 2 : 3, 1, "954c54");
+    if (side) {
+      oval(-2, 34, 3, 3, hd);
+      oval(-2, 34, 2, 2, skin);
+      r(-2, 36, 1, 2, Y);
+    }
+  }
+  if (back) {
+    oval(0, 31, 13, 9, hd);
+    oval(-1, 28, 11, 9, hm);
+    for (let i = -9; i < 10; i += 4) line(i, 27, i + 1, 34, hl);
+    if (n === 0 || n === 4) {
+      oval(0, 37, 6, 5, I);
+      oval(0, 37, 5, 4, hm);
+      oval(-1, 36, 3, 2, hl);
+    }
+  } else {
+    if (side) {
+      poly(hd, -13, 29, -9, 22, 4, 20, 10, 25, 1, 33, -4, 32, -5, 38, -12, 36);
+      poly(hm, -12, 28, -7, 21, 6, 22, 0, 30, -6, 32, -9, 35);
+      line(-10, 27, -3, 24, hl);
+      line(-10, 29, -5, 27, hl);
+    } else {
+      for (let k of [-1, 1]) {
+        let end = n === 4 ? 33 : n === 2 ? 43 : 39;
+        poly(I, k * 6, 22, k * 14, 26, k * 13, 36, k * 9, end, k * 8, 35, k * 9, 30, k * 4, 26);
+        poly(hm, k * 6, 23, k * 13, 26, k * 12, 35, k * 10, end - 2, k * 9, 35, k * 10, 29, k * 5, 26);
+        line(k * 7, 25, k * 11, 30, hl);
+        line(k * 11, 31, k * 10, 34, hl);
+      }
+    }
+    let sh = side ? 3 : 0;
+    c.translate(side && mirror ? -sh : sh, 0);
+    if (n === 0 || n === 2) {
+      poly(hd, -11, 26, -4, 20, 7, 21, 10, 29, 4, 27, 1, 25, -6, 29, -10, 33);
+      poly(hm, -11, 26, -4, 20, 6, 21, 9, 28, 4, 26, 1, 24, -5, 28, -10, 31);
+      line(-9, 28, -3, 23, hl);
+      line(-7, 28, -2, 24, hi);
+      line(3, 23, 6, 26, hl);
+    }
+    if (n === 1 || n === 3) {
+      for (let i = -8; i <= 8; i += 4) {
+        let z = 27 + Math.abs(i) / 4;
+        r(i - 2, 23, 5, z - 22, hd);
+        r(i - 2, 23, 4, z - 23, hm);
+        r(i - 1, 24, 2, 2, hl);
+      }
+    }
+    if (n === 4) {
+      for (let j = -9; j < 10; j += 5) {
+        oval(j, 24, 4, 4, hd);
+        oval(j, 23, 4, 4, hm);
+        r(j - 2, 21, 3, 2, hl);
+      }
+    }
+    c.translate(side && mirror ? sh : -sh, 0);
+  }
+  if (!o.hat) {
+    if (n === 4) {
+      oval(-4, 18, 6, 5, I);
+      oval(-4, 18, 5, 4, hm);
+      line(-7, 17, -3, 15, hl);
+    } else {
+      line(-8, 21, -3, 19, hl);
+      r(-5, 20, 3, 1, hi);
+    }
+  } else {
+    poly(
+      I,
+      -20,
+      22,
+      -18,
+      18,
+      -11,
+      15,
+      -4,
+      6,
+      3,
+      2,
+      10,
+      1,
+      14,
+      3,
+      19,
+      11,
+      17,
+      13,
+      11,
+      11,
+      14,
+      18,
+      21,
+      24,
+      21,
+      28,
+      18,
+      30,
+      9,
+      27,
+      -1,
+      23,
+      -9,
+      23,
+      -15,
+      28,
+      -19,
+      26,
+    );
+    poly(
+      P,
+      -18,
+      22,
+      -16,
+      18,
+      -10,
+      16,
+      -3,
+      7,
+      4,
+      3,
+      10,
+      2,
+      14,
+      5,
+      17,
+      11,
+      10,
+      9,
+      12,
+      18,
+      19,
+      24,
+      20,
+      27,
+      17,
+      28,
+      9,
+      25,
+      -1,
+      21,
+      -10,
+      21,
+      -16,
+      26,
+      -18,
+      25,
+    );
+    poly(D, -9, 16, 0, 7, 7, 5, 13, 9, 9, 8, 11, 17, 5, 15, 0, 16);
+    poly("66416b", -9, 15, -1, 6, 6, 3, 11, 3, 15, 8, 10, 6, 5, 6, 0, 13);
+    line(-4, 10, 2, 5, "93607d");
+    line(4, 4, 9, 4, L);
+    poly("8e4e48", -11, 14, -4, 13, 4, 14, 12, 17, 13, 20, 3, 17, -11, 17);
+    line(-10, 15, -2, 14, G);
+    line(2, 15, 11, 18, G);
+    if (!back) {
+      let xx = side ? 8 : 1;
+      r(xx - 3, side ? 15 : 13, 7, 5, I);
+      r(xx - 2, side ? 15 : 13, 5, 5, G);
+      r(xx - 1, side ? 16 : 14, 3, 3, D);
+      r(xx - 2, side ? 15 : 13, 3, 1, Y);
+    }
+    poly(D, -18, 23, -14, 20, -6, 19, 4, 20, 13, 23, 19, 27, 16, 28, 3, 23, -8, 22, -16, 26);
+    line(-18, 21, -12, 18, Y);
+    line(-12, 18, -3, 18, G);
+    line(-3, 18, 6, 20, Y);
+    line(6, 20, 14, 23, G);
+    line(14, 23, 19, 26, Y);
+    r(-12, 17, 5, 1, W);
+  }
+  mirror = false;
+  c.restore();
+}
+
+</script>
+    <script>
+"use strict";
+// Static room background, chair and foreground backrest.
+const bg = surface(360, 252);
+function sparkle(x, y, n, color) {
+  r(x - n, y, n * 2 + 1, 1, color);
+  r(x, y - n, 1, n * 2 + 1, color);
+  r(x - 1, y - 1, 3, 3, color);
+}
+function chamber() {
+  c = bg.getContext("2d");
+  for (let i = 0; i < 360; i += 30)
+    for (let j = 0; j < 252; j += 21) {
+      let k = ((i / 30) * 7 + (j / 21) * 3) % 5;
+      r(i, j, 30, 21, "b37586");
+      r(i + 1, j + 1, 29, 20, j < 84 ? "efb5aa" : ["efb1af", "f1b3b0", "f6bab1", "f4b6b3", "eeb0ad"][k]);
+      r(i + 2, j + 1, 27, 1, "ffcebb");
+      r(i + 1, j + 2, 1, 17, "fcc6b4");
+      r(i + 1, j + 19, 29, 2, "db97a0");
+      r(i + 2, j + 18, 3, 1, "ffdac0");
+    }
+  for (let x of [0, 349, 89, 260]) {
+    rect(x, -3, 12, 89, "864557", "c67765", "f1a66c");
+    r(x + 3, 0, 2, 82, "ffe19a");
+    r(x + 8, 0, 2, 82, "db835d");
+    rect(x - 2, 66, 16, 16, "854455", "e08c5a", "ffce87");
+  }
+  for (let x of [48, 312]) {
+    rect(x - 34, 3, 69, 72, D, "a35855", G, "8a474c", "64334a");
+    for (let j = 0; j < 3; j++) {
+      let y = 21 + j * 21;
+      for (let i = 0; i < 11; i++) {
+        let h = 9 + ((j * 5 + i * 7) % 7),
+          X = x - 30 + i * 5;
+        let k = ["a04a64", "467674", "905682", "c37a53", "515580"][(i + j * 3) % 5];
+        r(X, y - h, 5, h, I);
+        r(X + 1, y - h + 1, 4, h - 1, k);
+        r(X + 1, y - h + 3, 3, 1, Y);
+        r(X + 1, y - 3, 3, 1, G);
+      }
+      rect(x - 32, y, 65, 6, "66334a", "bc6456", "eda462");
+      r(x - 31, y + 1, 63, 1, Y);
+    }
+    rect(x - 36, 69, 73, 9, D, "ae5751", "e3925e");
+    r(x - 32, 70, 64, 1, Y);
+  }
+  rect(104, -7, 152, 80, P, "f19767", Y, D, "995667");
+  for (let x of [132, 180, 228]) {
+    oval(x, 20, 22, 28, D);
+    r(x - 22, 18, 45, 46, D);
+    for (let i = 0; i < 61; i++) {
+      let w = i < 20 ? Math.floor(20 * Math.sqrt(1 - (i - 20) ** 2 / 550)) : 20;
+      r(
+        x - w,
+        i,
+        w * 2 + 1,
+        1,
+        ["665590", "876aac", "ab83bd", "dea2ca", "f9bed2", "ffd2bf", "ffe4c7"][Math.floor(i / 10)],
+      );
+    }
+    for (let i = 0; i < 11; i++) r(x - 17 + ((i * 11) % 34), (i * 13 + 5) % 41, 1, 1, W);
+    sparkle(x - 8, 16, 3, W);
+    for (let j = -18; j <= 18; j += 6) {
+      let yy = 47 + ((j + 18) % 9);
+      oval(x + j, yy, 3, 5, "a6699c");
+      r(x + j - 3, yy, 7, 62 - yy, "a6699c");
+      r(x + j, yy - 1, 1, 2, Y);
+    }
+    r(x - 1, 0, 3, 62, P);
+    r(x, 0, 1, 62, G);
+    r(x - 20, 31, 41, 3, P);
+    r(x - 20, 32, 41, 1, Y);
+  }
+  oval(194, 15, 8, 8, W);
+  oval(197, 12, 7, 7, "876aac");
+  for (let x of [103, 256]) {
+    let k = x === 103 ? 1 : -1;
+    poly(
+      "673252",
+      x - 3 * k,
+      0,
+      x + 29 * k,
+      0,
+      x + 18 * k,
+      29,
+      x + 8 * k,
+      44,
+      x + 18 * k,
+      67,
+      x - 3 * k,
+      67,
+    );
+    for (let i of [1, 7, 13, 19]) {
+      line(x + i * k, 0, x + Math.round(i * 0.32) * k, 42, "b95671");
+      line(x + i * k + 1, 0, x + Math.round(i * 0.32) * k + 1, 42, "943d68");
+    }
+    line(x + 27 * k, 0, x + 8 * k, 42, Y);
+    line(x + 8 * k, 44, x + 17 * k, 65, G);
+    r(x - 5, 41, 12, 4, G);
+    gem(x, 43, 3, "be5d53", Y);
+  }
+  rect(0, 72, 360, 12, "823f54", "cb7363", "ef9b70");
+  r(0, 74, 360, 2, "ffdb99");
+  r(0, 84, 360, 4, "c17d88");
+  for (let x of [93, 266]) {
+    line(x, 0, x, 21, D);
+    oval(x, 31, 10, 13, "aa5352");
+    oval(x, 31, 9, 12, G);
+    oval(x, 31, 7, 10, "ffe398");
+    oval(x, 31, 5, 8, "fff9c4");
+    rect(x - 7, 19, 15, 5, D, G, Y);
+    rect(x - 6, 40, 13, 6, D, G, Y);
+    gem(x, 48, 3, G, W);
+  }
+  for (let j of [0, 1]) {
+    let y = 89 + j * 7;
+    r(0, y, 360, 7, "d08789");
+    r(0, y, 360, 3, "ffceaf");
+    r(0, y + 6, 360, 1, "a45c79");
+  }
+  for (let x of [22, 337]) {
+    oval(x, 109, 19, 5, "b77781");
+    rect(x - 12, 91, 25, 17, D, "ad5461", "e98c6b");
+    rect(x - 15, 89, 31, 6, D, G, Y);
+    gem(x, 101, 4, "af5363", Y);
+    for (let j = 0; j < 14; j++) {
+      let X = x - 16 + ((j * 11) % 32),
+        y = 72 + ((j * 7) % 17);
+      oval(X, y, 7, 7, "345054");
+      oval(X, y - 1, 6, 6, "4e8358");
+      oval(X - 1, y - 3, 4, 3, "93bc61");
+    }
+    for (let j = 0; j < 6; j++) {
+      let X = x - 14 + ((j * 13) % 29),
+        y = 69 + ((j * 7) % 17);
+      oval(X, y, 5, 4, "9c4862");
+      oval(X, y - 1, 4, 4, "ff8ea1");
+      r(X - 2, y - 3, 4, 2, W);
+      r(X - 1, y, 2, 2, Y);
+    }
+  }
+  // Woven rug with a compass rose
+  for (let [w, h, col] of [
+    [113, 57, "aa5e78"],
+    [112, 55, "6a355f"],
+    [109, 53, Y],
+    [107, 51, "a75076"],
+    [103, 48, "ffbf78"],
+    [102, 47, "89476c"],
+    [98, 44, "a55677"],
+  ])
+    oval(175, 180, w, h, col);
+  for (let j = 0; j < 32; j++) {
+    let u = (j * Math.PI) / 16;
+    let x = Math.round(175 + 98 * Math.cos(u)),
+      y = Math.round(180 + 44 * Math.sin(u));
+    gem(x, y, j % 4 ? 2 : 4, G, Y);
+  }
+  for (let i = 0; i < 8; i++) {
+    let u = (i * Math.PI) / 4,
+      a = [175, 180];
+    for (let [v, d] of [
+      [-0.39, 0.28],
+      [0, 1],
+      [0.39, 0.28],
+    ])
+      a.push(Math.round(175 + 62 * d * Math.cos(u + v)), Math.round(180 + 32 * d * Math.sin(u + v)));
+    poly("d77e79", ...a);
+    line(a[2], a[3], a[4], a[5], "efaa81");
+  }
+  for (let x of [35, 325])
+    for (let y of [142, 206]) {
+      poly("c4818a", x - 9, y, x, y - 7, x + 9, y, x, y + 7);
+      gem(x, y, 5, "ffd29f", W);
+    }
+}
+chamber();
+const seat = { x: 252, y: 156 };
+function chair(front = false) {
+  c.save();
+  c.translate(seat.x, seat.y);
+  if (!front) {
+    oval(0, 0, 23, 6, "81485c");
+    for (let k of [-1, 1]) {
+      rect(k * 15 - 2, -43, 6, 45, I, "ad5c42", G);
+      gem(k * 15, -45, 4, D, G);
+      gem(k * 15, -45, 2, G, Y);
+    }
+    poly(I, -16, -41, -11, -47, 0, -52, 11, -47, 16, -41, 16, -12, -16, -12);
+    poly(G, -15, -40, -10, -46, 0, -50, 10, -46, 15, -40, 15, -13, -15, -13);
+    poly(P, -13, -39, -9, -44, 0, -47, 9, -44, 13, -39, 13, -15, -13, -15);
+    oval(0, -32, 11, 12, "934773");
+    r(-11, -34, 23, 18, "934773");
+    line(-10, -37, -1, -43, "d58192");
+    gem(0, -35, 4, "c5767b", Y);
+    rect(-18, -19, 37, 10, D, "a75f51", G);
+    rect(-16, -21, 33, 8, I, "d27588", "aa5380");
+    r(-15, -20, 31, 1, "fba69d");
+    r(-15, -13, 31, 1, Y);
+  } else {
+    for (let k of [-1, 1]) {
+      rect(k * 16 - 2, -22, 5, 24, D, "bf6d48", G);
+      rect(k * 16 - 3, -24, 7, 6, I, G, Y);
+    }
+  }
+  c.restore();
+}
+function backrest() {
+  c.save();
+  c.translate(seat.x, seat.y);
+  rect(-16, -32, 33, 21, D, G, "a75843", "783d69");
+  r(-12, -28, 25, 13, "994b77");
+  r(-14, -31, 29, 1, Y);
+  gem(0, -23, 5, "cb785f", Y);
+  gem(0, -23, 2, Y, W);
+  c.restore();
+}
+
+</script>
+    <script>
+"use strict";
+// Position, seat routing, animation timing and scene composition.
+const $ = (s) => document.getElementById(s),
+  room = $("room"),
+  ctx = room.getContext("2d");
+let look = base();
+let x = 153,
+  y = 190,
+  dir = 0,
+  sitting = false,
+  goal = null,
+  phase = 0,
+  walking = false,
+  zoom = false,
+  transition = 0,
+  clock = 0;
+let world = surface(360, 252),
+  g = world.getContext("2d"),
+  held = new Map();
+function state() {
+  $("sit").textContent = sitting ? "ลุกจากเก้าอี้ · E" : goal?.sit ? "กำลังไปนั่ง…" : "นั่งเก้าอี้ · E";
+  $("note").textContent = sitting
+    ? "นั่งอยู่ · กดลูกศรเพื่อเปลี่ยนมุม"
+    : goal?.sit
+      ? "เดินไปที่เก้าอี้"
+      : "แตะพื้นเพื่อเดิน • ลองเปลี่ยนชุดได้ทุกท่า";
+  $("zoom").textContent = zoom ? "ดูทั้งห้อง" : "ขยายตัว";
+}
+function walkTo(X, Y, sit = false) {
+  let route = [],
+    sx = x < 252 ? 225 : 279,
+    ex = X < 252 ? 225 : 279;
+  if (Y > 139 && Y < 162 && Math.abs(X - 252) < 25) Y = 163;
+  let crosses = false;
+  for (let j = 1; j < 100; j++) {
+    let u = x + ((X - x) * j) / 100,
+      v = y + ((Y - y) * j) / 100;
+    if (Math.abs(u - 252) < 24 && v > 140 && v < 161) crosses = true;
+  }
+  if (crosses) {
+    let top = y <= 140,
+      bottom = y >= 161,
+      endTop = Y <= 140,
+      endBottom = Y >= 161;
+    if ((top && endBottom) || (bottom && endTop)) {
+      let z = Math.abs(x - 225) + Math.abs(X - 225) < Math.abs(x - 279) + Math.abs(X - 279) ? 225 : 279;
+      route.push([z, top ? 137 : 164], [z, endTop ? 137 : 164]);
+    } else if (!top && !bottom && !endTop && !endBottom) {
+      route.push([sx, 164], [ex, 164]);
+    } else if (top || bottom) route.push([ex, top ? 137 : 164]);
+    else route.push([sx, endTop ? 137 : 164]);
+  }
+  goal = { x: X, y: Y, sit };
+  for (let [u, v] of route.reverse()) goal = { x: u, y: v, next: goal, sit };
+}
+function chairAction() {
+  held.clear();
+  if (sitting) {
+    sitting = false;
+    goal = null;
+    transition = 0;
+    dir = 0;
+  } else if (goal?.sit) goal = null;
+  else walkTo(seat.x, seat.y + 9, true);
+  state();
+}
+const vec = [
+  [0, 1],
+  [-1, 0],
+  [1, 0],
+  [0, -1],
+];
+function face(id, k) {
+  dir = k;
+  goal = null;
+  state();
+  if (!sitting) {
+    held.delete(id);
+    held.set(id, k);
+  }
+}
+function tick(dt) {
+  clock += dt;
+  let dx = 0,
+    dy = 0,
+    dist = dt * 74;
+  if (sitting) {
+    transition = Math.min(1, transition + dt * 5);
+    walking = false;
+    return;
+  }
+  if (held.size) {
+    dir = [...held.values()].pop();
+    [dx, dy] = vec[dir];
+  } else if (goal) {
+    let u = goal.x - x,
+      v = goal.y - y,
+      h = Math.hypot(u, v);
+    if (h <= dist) {
+      x = goal.x;
+      y = goal.y;
+      if (goal.next) {
+        goal = goal.next;
+        return;
+      }
+      sitting = !!goal.sit;
+      if (sitting) {
+        dir = 0;
+        transition = 0;
+      }
+      goal = null;
+      state();
+    } else {
+      dx = u / h;
+      dy = v / h;
+      dir = Math.abs(u) > Math.abs(v) ? (u > 0 ? 2 : 1) : v > 0 ? 0 : 3;
+    }
+  }
+  let X = Math.max(22, Math.min(338, x + dx * dist)),
+    Z = Math.max(95, Math.min(242, y + dy * dist));
+  if (!goal && Math.abs(X - seat.x) < 24 && Z > seat.y - 16 && Z < seat.y + 5) {
+    if (Math.abs(x - seat.x) >= 24) X = x;
+    else Z = y;
+  }
+  let d = Math.hypot(X - x, Z - y);
+  walking = d > 0.01;
+  if (walking) phase = (phase + d / 3) % 8;
+  else phase = 0;
+  x = X;
+  y = Z;
+}
+function render() {
+  c = g;
+  g.drawImage(bg, 0, 0);
+  if (goal && !goal.sit) {
+    oval(Math.round(goal.x), Math.round(goal.y), 6, 3, Y);
+    oval(Math.round(goal.x), Math.round(goal.y), 4, 2, "b46b75");
+  }
+  let py = sitting ? y - 11 * transition : y;
+  function player() {
+    c = g;
+    if (!sitting) oval(Math.round(x), Math.round(y), 13, 3, "5c314b80");
+    witch(
+      g,
+      x,
+      py,
+      look,
+      dir,
+      walking ? phase : -1,
+      sitting && transition > 0.45,
+      Math.sin(clock * 2.5) > 0.15 ? -1 : 0,
+    );
+  }
+  if (y < seat.y - 12 && !sitting) {
+    player();
+    chair();
+    chair(true);
+  } else {
+    chair();
+    player();
+    if (sitting && dir === 3) backrest();
+    chair(true);
+  }
+  c = g;
+  for (let j = 0; j < 9; j++) {
+    let z = (clock * 0.35 + j * 0.37) % 1;
+    if (z > 0.65) continue;
+    let xx = 25 + ((j * 157) % 307),
+      yy = Math.floor(35 + ((j * 83) % 192) - z * 16);
+    sparkle(xx, yy, z > 0.2 && z < 0.4 ? 2 : 0, "fff1b9");
+  }
+  ctx.imageSmoothingEnabled = false;
+  if (zoom) {
+    let sx = Math.round(x - 90),
+      sy = Math.round(py - 76);
+    ctx.fillStyle = "#382645";
+    ctx.fillRect(0, 0, 360, 252);
+    ctx.drawImage(world, -sx * 2, -sy * 2, 720, 504);
+  } else ctx.drawImage(world, 0, 0);
+}
+
+</script>
+    <script>
+"use strict";
+// Wardrobe, input bindings, PNG and sprite sheet export, main loop.
+const names = {
+  skin: ["งาช้าง", "พีช", "น้ำผึ้ง", "คาราเมล", "โกโก้"],
+  hair: ["ผมมวยต่ำ", "มวยคู่", "ยาวแสกข้าง", "เปียคู่", "สั้นหยักศก"],
+  suit: ["แม่มดม่วง", "นักสำรวจ", "กุหลาบแดง", "นักเวทน้ำแข็ง", "นักพฤกษศาสตร์"],
+};
+let opts = {};
+for (let key of Object.keys(names)) {
+  opts[key] = names[key].map((name, index) => {
+    let b = document.createElement("button");
+    b.title = name;
+    b.setAttribute("aria-label", name);
+    let v = key === "skin" ? document.createElement("i") : surface(40, 38);
+    if (key === "skin") v.style.background = "#" + skins[index][0];
+    b.append(v);
+    $(key).append(b);
+    b.onclick = () => {
+      look[key] = index;
+      update();
+    };
+    return { b, v };
+  });
+}
+function update() {
+  for (let key in opts) {
+    $(key + "Name").textContent = names[key][look[key]];
+    opts[key].forEach(({ b, v }, i) => {
+      b.setAttribute("aria-pressed", i === look[key]);
+      if (key === "skin") return;
+      let t = v.getContext("2d");
+      t.clearRect(0, 0, 40, 38);
+      let o = { ...look, [key]: i, hat: false };
+      if (key === "hair") witch(t, 19, 54, o);
+      else {
+        t.save();
+        t.beginPath();
+        t.rect(0, 7, 40, 31);
+        t.clip();
+        witch(t, 19, 35, { ...o, hair: 0 });
+        t.restore();
+      }
+    });
+  }
+  for (let k of ["hat", "glasses"]) $(k).setAttribute("aria-pressed", look[k]);
+  state();
+  render();
+}
+for (let k of ["hat", "glasses"])
+  $(k).onclick = () => {
+    look[k] = !look[k];
+    update();
+  };
+$("random").onclick = () => {
+  for (let k in names) look[k] = Math.floor(Math.random() * 5);
+  update();
+};
+$("reset").onclick = () => {
+  look = base();
+  held.clear();
+  goal = null;
+  x = 153;
+  y = 190;
+  sitting = walking = false;
+  dir = 0;
+  zoom = false;
+  update();
+};
+$("sit").onclick = chairAction;
+$("zoom").onclick = () => {
+  zoom = !zoom;
+  state();
+  render();
+};
+let keymap = { ArrowDown: 0, KeyS: 0, ArrowLeft: 1, KeyA: 1, ArrowRight: 2, KeyD: 2, ArrowUp: 3, KeyW: 3 };
+window.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.code in keymap) {
+    e.preventDefault();
+    if (!e.repeat) face(e.code, keymap[e.code]);
+  }
+  if (!e.repeat && (e.code === "KeyE" || (e.code === "Escape" && (sitting || goal?.sit)))) chairAction();
+});
+window.addEventListener("keyup", (e) => held.delete(e.code));
+window.addEventListener("blur", () => held.clear());
+document.querySelectorAll("[data-dir]").forEach((b) => {
+  b.onpointerdown = (e) => {
+    e.preventDefault();
+    b.setPointerCapture(e.pointerId);
+    face(e.pointerId, +b.dataset.dir);
+  };
+  b.onpointerup = b.onpointercancel = b.onlostpointercapture = (e) => held.delete(e.pointerId);
+  b.onclick = (e) => {
+    if (e.detail === 0) {
+      dir = +b.dataset.dir;
+      render();
+    }
+  };
+});
+room.onpointerdown = (e) => {
+  let bounds = room.getBoundingClientRect(),
+    X = ((e.clientX - bounds.left) * 360) / bounds.width,
+    Z = ((e.clientY - bounds.top) * 252) / bounds.height;
+  if (zoom) {
+    X = X / 2 + Math.round(x - 90);
+    Z = Z / 2 + Math.round(y - (sitting ? 11 : 0) - 76);
+  }
+  if (Math.abs(X - seat.x) < 24 && Z >= seat.y - 56 && Z <= seat.y + 6) {
+    chairAction();
+    return;
+  }
+  held.clear();
+  sitting = false;
+  walkTo(Math.max(22, Math.min(X, 338)), Math.max(95, Math.min(Z, 242)));
+  state();
+};
+$("save").onclick = () => {
+  let out = surface(50, 68),
+    a = document.createElement("a");
+  witch(out.getContext("2d"), 25, 65, look, dir, walking ? phase : -1, sitting);
+  a.download =
+    "Witch-" + [look.skin, look.hair, look.suit, dir, sitting ? "sit" : "stand"].join("-") + ".png";
+  a.href = out.toDataURL();
+  a.click();
+};
+function atlas() {
+  const out = surface(480, 256),
+    b = out.getContext("2d");
+  for (let d = 0; d < 4; d++)
+    for (let j = 0; j < 10; j++)
+      witch(b, j * 48 + 24, d * 64 + 63, look, d, j === 0 || j === 9 ? -1 : j - 1, j === 9);
+  return out;
+}
+$("sheet").onclick = () => {
+  let a = document.createElement("a");
+  a.download = "Witch-48x64-front-left-right-back.png";
+  a.href = atlas().toDataURL();
+  a.click();
+  $("note").textContent = "48×64 px ต่อช่อง · หน้า ซ้าย ขวา หลัง · ยืน / เดิน 8 เฟรม / นั่ง";
+};
+let last = 0;
+function frame(now) {
+  tick(Math.min(0.05, (now - last) / 1000));
+  last = now;
+  render();
+  requestAnimationFrame(frame);
+}
+update();
+requestAnimationFrame(frame);
+
+</script>
+  </body>
+</html>

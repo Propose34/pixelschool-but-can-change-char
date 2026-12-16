@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<title>Pixel School • Character only</title>
+<style>body{background:#ffe4cf;margin:12vh auto;text-align:center}canvas{width:min(94%,864px);image-rendering:pixelated}</style>
+<canvas id="preview" width="288" height="72"></canvas>
+<script src="../src/pixels.js"></script>
+<script src="../src/character.js"></script>
+<script>
+  const context = document.getElementById("preview").getContext("2d");
+  const mage = base();
+  const student = { ...mage, skin: 3, hair: 3, suit: 3, hat: false, glasses: false };
+  function preview(ms) {
+    context.clearRect(0, 0, 288, 72);
+    for (let direction = 0; direction < 4; direction++) {
+      witch(context, 24 + 48 * direction, 67, mage, direction, Math.floor(ms / 110) % 8);
+    }
+    witch(context, 216, 67, student);
+    witch(context, 264, 67, student, 0, -1, true);
+    requestAnimationFrame(preview);
+  }
+  requestAnimationFrame(preview);
+</script>
+</html>
