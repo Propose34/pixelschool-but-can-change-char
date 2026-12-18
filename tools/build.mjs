@@ -8,4 +8,4 @@ const html = read("index.html")
   .replace(/<link [^>]*href="(src\/[^"]+\.css)"[^>]*>/g, (_, file) => "<style>\n" + read(file) + "\n</style>")
   .replace(/<script src="(src\/[^"]+\.js)"><\/script>/g, (_, file) => "<script>\n" + read(file) + "\n</script>");
 if (/src="src\/|href="src\//.test(html)) throw Error("Check asset paths in index.html");
-fs.writeFileSync(resolve(root, "Witch-Studio.html"), html);
+fs.writeFileSync(resolve(root, "Blue-Mage-V2.html"), html);
