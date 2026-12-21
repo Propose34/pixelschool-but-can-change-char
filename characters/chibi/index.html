@@ -16,7 +16,7 @@ button{font: bold 15px Tahoma;color:inherit;cursor:pointer;background:#344f5f;pa
 <div class="layout"><section><div class="stage"><canvas id="room" width="360" height="252" aria-label="ห้องสมุด เดินด้วยปุ่มลูกศรหรือแตะพื้น"></canvas>
 <div class="buttons"><div class="pad"><button data-d="1">←</button><button data-d="3">↑</button><button data-d="0">↓</button><button data-d="2">→</button></div><button id="zoom">ดูเต็มฉาก</button><button id="scene">ห้องสมุด</button><button id="home">กลับกลางฉาก</button></div><div id="status">WASD / ลูกศร หรือแตะพื้นเพื่อเดิน</div></div>
 <div class="buttons"><button id="png" class="primary">↓ บันทึก PNG</button><button id="sheet">↓ Sprite Sheet</button><button id="reset">รีเซ็ต</button></div></section>
-<section id="groups"><div class="group"><h2><b>PALETTE</b>สีตัวละคร</h2><div class="colors" id="skin">สีผิว</div><div class="colors" id="tint">สีผม</div></div></section></div>
+<section id="groups"><div class="group" id="samples"><h2><b>LOOKS</b>ลุคตัวอย่าง</h2><div class="options" id="looks"></div></div><div class="group"><h2><b>PALETTE</b>สีตัวละคร</h2><div class="colors" id="skin">สีผิว</div><div class="colors" id="tint">สีผม</div></div></section></div>
 <p id="note">ชีต 48 × 64 px ต่อช่อง · หน้า ซ้าย ขวา หลัง · ยืนพัก 4 เฟรม และเดิน 8 เฟรม</p></main>
 <script>
 'use strict'
@@ -39,7 +39,8 @@ function chibi(ctx,o,frame=-1,blink=false){
  if(o.dir===1)c.scale(-1,1)
  const [s,p]=o.skin===0?['fff4ea','fac597']:skin[o.skin].split(' ')
  const [x,m,h,l]=o.tint===0?['514955','756e7b','c5c1ce','f2eafa']:tones[o.tint].split(' ')
- const [b,g,w,v]=j===0?['8f6b53','bea570','fffaf1','dbd8d7']:uniforms[j].split(' ')
+ const teacher=j>=6
+ const [b,g,w,v]=j===6?['4d273b','ffc45b','812f50','532540']:j===7?['16384c','f6c66c','246068','193947']:j===0?['8f6b53','bea570','fffaf1','dbd8d7']:uniforms[j].split(' ')
  const ink='51414b',gold='b49b66'
  const col={x,m,h,l,s,p,b,g,w,v,d:ink,k:'83604e',u:'664b40',q:'aba5af',i:'68a496',a:'a44f5a',r:'d97770',z:'d9e3ee',t:'f7cb8d'}
  function paint(X,Y,rows,k=1){rows.forEach((row,y)=>{for(let i=0;i<row.length;i++){let t=col[row[i]];if(t)r(X+i*k,Y+y,1,1,t)}})}
@@ -68,52 +69,146 @@ function chibi(ctx,o,frame=-1,blink=false){
  }
  function stack(X,Y,a,b,...colors){for(let t of colors)oval(X,Y,a--,b--,t)}
  if(n===2||n===5){let len=n===2?8:14;r(-9,7,side?12:18,len,x);r(-8,7,side?10:16,len-1,h);r(-8,9,2,len-2,m);if(!side)r(6,9,2,len-2,m)}
- function sleeve(k){
- let t=side?-k*step:0,y=walk&&!side?Math.sign(step)*k:0
- c.save();if(!side&&k<0)c.scale(-1,1)
- const u=side?-1:4
- poly(ink,u,17,u+2,18,u+2+t,20+y,u-1+t,20+y)
- paint(u+t,18+y,['gv','ww','sp','pp'])
- c.restore()
+ // Each row is one pixel high. Front and back use mirrored half patterns.
+ Object.assign(col,{W:'fff7de',N:'323049',R:'bd354f',B:'425584',G:'ffcf63',A:'9f6242',T:'517872',Y:'eaa378',C:'93efef'})
+ const outfits=[
+  {front:['ppgd','RgWgd','bwwwd','wwvwd','bgggb','wwwvwd','wwvwwd','ggggggd'],back:['ppgd','ggggd','wwwwd','wvwwd','bgggb','wwwvwd','wwvwwd','ggggggd'],side:['.dppd..','dgWWgd.','dvwwwd.','dvwwwd.','dbggbd.','dvwwwvd','dwwwvwd','dggggggd'],arm:['dgd','dwwd','dwwd','dggd','sp']},
+  {front:['ppWd','RWgwd','Rgwvd','gwwvd','gwwvd','bbggd','vvdv','Nvdv'],back:['ppWd','vvvvd','wwwwd','wwwwd','wvwwd','bbbbd','vvdv','Nvdv'],side:['.dppd.','dvWWwd','dvwwwd','dvwwwd','dvwwgd','dbbbbd','dvvvvd','dNNvvd'],arm:['dvd','dwd','dwd','dgd','dsp']},
+  {front:['ppWd','RWWwd','Grrwd','Rwwvd','ggggd','wwvwwd','wwvwwwd','WgWWgWWd'],back:['ppWd','WWWWd','wwwwd','wwwwd','Rrrrd','wRrwwd','wwRwwwd','WgWWgWWd'],side:['.dppd..','dWWWWd.','dwwwRd.','dvwwwd.','dRgggd.','dvwwwvd','dwwvwwwd','dWWgWWWd'],arm:['dWWd','dWwWd','drrd','sp','pp']},
+  {front:['ppgd','ggggd','gwTwbd','wwbwd','wbwwd','bgggb','TbdT','NbdN'],back:['ppgd','ggggd','bbbbd','AAAgd','AbbAd','AAAAd','bbdb','NbdN'],side:['.dppd..','dggggd.','dbwwwd.','AAwwwd.','Abwwbd.','dbgggd.','dTTTbd.','dNNbbd.'],arm:['dgd','dwd','dgd','sp','pp']},
+  {front:['ppvd','Cggwd','gwwvwd','gvwvwd','gwvwvd','gvwwvwd','gvwwvwd','gggggggd'],back:['ppvd','ggwwd','wwwwwd','Gwwwvd','GGwwvd','Gwwwvwd','vwwwwvd','gggggggd'],side:['.dppd..','dggggd.','dvwwgd.','dvwwgd.','dvwwgd.','dvvwwgd','dvvwwgd','dggggggd'],arm:['dvd','dvwd','dvwwd','dvwwwd','dggggd','sp']},
+  {front:['ppbd','WBBbd','Rwbwd','Rwwwd','bbbbd','BvBBd','BvBBbd','WbWWbd'],back:['ppbd','bbbbd','WWWWd','bbbbd','wwwvd','BvBBd','BvBBbd','WbWWbd'],side:['.dppd..','dbbbbd.','dWwwRd.','dwwwwd.','dbbbbd.','dBBBbd.','dBbBBbd','dWWbbWd'],arm:['dWwd','dWWd','dBBd','sp','pp']}
+ ]
+ const cut=teacher?
+ {front:['ppgd','Wggwd','Gwgwwd','gwwvwd','gwwgvd','gvwwvwd','gwvwvwd','gwwwvvwd','gggggggd'],back:['ppgd','ggggd','gwwgwv','wwgvvd','Gwwvwd','GGwvwwd','Gwwvvwd','wwvwwwvd','gggggggd'],side:['.dppd..','dggggd.','dgwwWd.','dvwwgd.','dvwwgd.','dvvwwgd','dvvwwgd','dvvwwgd','dgggggd'],arm:['dggd','dvwd','dvwwd','dvwwd','dgggd','sp']}
+ :outfits[j]
+ const shape=o.shape||0
+ const short=[1,6,7,8,9,10,11,12].includes(n)
+ function braid(u,y,k){
+  for(let z=0;z<5;z++)paint(u+k*(z>>1)+wind,y+z*2,z%2?['xmhhx','xhhmx']:['xhhmx','xmhhx'])
+  paint(u+k*2+wind,y+10,['.aaa.','.rgr.','.hmh.','..m..'])
  }
- if(side)sleeve(-1);else{sleeve(-1);sleeve(1)}
- if(side){
- paint(-3,15,['..ddpd.','.mgssgd','dgwwwwd','dvgwwgd','dvwwwvd','dgggggd','dwwvvwd','gvwvvwg'])
- }else{
- pair(15,['dd....','ppgd..','gggbd.','wvwgg.','dwwwv.','vwwwv.','wvwwg.','wwvwg.','ddddd.'])
- if(back){r(-3,17,6,1,g);r(-1,18,2,2,b);r(-4,20,8,1,g)}
- else{
- if(j===0){r(-1,16,2,1,'ae5461');r(-1,18,2,1,p);r(-1,19,2,1,ink)}
- if(j===1||j===3){poly('fff8e2',-3,17,2,17,0,21);r(-1,17,2,1,'85294b');r(0,18,1,3,'b84a54')}
- if(j===2||j===5){r(-3,17,6,2,'fff8ee');r(-2,18,4,1,'a33753');r(-1,19,2,1,'e96074')}
- if(j===3){line(-3,17,3,21,b);rect(1,20,4,3,ink,'cd884b')}
- if(j===4){gem(0,18,2,g,'80efdd');r(-4,21,8,1,g)}
+ if(n===13||n===17){
+  let u=side?-10:-3
+  if(back||side){stack(u+2,4,4,4,x,m,h);paint(u-1,4,['.xhlhhx','xlhhhhm','xhhhhmx']);paint(u,6,['.aaaa','rgggr'])}
+  if(n===13&&!back)paint(-4,-3,['..xxxx..','.xlhhhx.','xlhhhhxx','xhhhhhmm','xmmmmmxx'])
+  if(side)paint(-13+wind,7,['.xhlhx','xlhhhx','xhhhmx','xhhhmx','xhhhmx','xhhmx.','xhhmx.','xhmx..','xmx...','.x....'])
  }
+ if(n===14)for(let k of side?[-1]:[-1,1])braid(k===1?6:-10,10,k)
+ if(n===15)for(let k of side?[-1]:[-1,1])for(let z of [0,1,2,3])stack(k*(7+z%2),8+z*3,4,4,x,m,h)
+ if(n===16){r(-9,6,side?11:18,13,x);r(-8,6,side?10:16,12,h);r(-8,16,side?9:16,2,m)}
+ if(n===17&&!side)paint(-4,-2,['..xxxx..','.xhlhhx.','xhhhhhhx','xmmmmmmx'])
+ function arm(k){
+  c.save()
+  if(!side&&k<0)c.scale(-1,1)
+  const swing=side?-k*step:0,dy=walk&&!side?Math.sign(step)*k:0
+  const start=side?-2:3
+  cut.arm.forEach((row,i)=>paint(start+Math.round(swing*i/(cut.arm.length-1)),17+i+dy,[row]))
+  c.restore()
  }
- if(side)sleeve(1);else bothHands()
- function bothHands(){for(let k of [-1,1]){let dy=walk?Math.sign(step)*k:0;paint(k===1?4:-7,18+dy,k===1?['gbs','tsp','tps','ps.']:['sbg','pst','spt','.sp'])}}
+ if(side)arm(-1)
+ if(side)paint(-3,16,cut.side)
+ else pair(16,back?cut.back:cut.front)
+ if(j===3&&!back)paint(side?1:2,20,['dbbbd','dAGAd','dbbbd'])
+ if(!side)arm(-1)
+ if(!o.gesture)arm(1)
+ if(teacher){
+  if(!back){
+   if(!side)paint(-2,17,['gWWg','gCCg','.gg.'])
+   if(!side||o.dir===1)paint(side?-2:-9,18,['dggggd','dWbbbd','dWbGbd','dWbbbd','dWgggd','dppddd'])
+  }
+  if(back)paint(-2,18,['.gg.','gCCg','.gg.'])
+ }
  c.translate(0,walk?0:o.bob||0)
  if(n===3){stack(0,1,4,4,x,m,h);r(-5,1,10,1,'567c68');gem(0,1,1,g,'90ffb9')}
  pair(0,[
  'xxx.....','hhhxx...','hhhhhm..','hhhhhhlm','hhhhhhlm','hhhhhlhm','hhhhhlhm','llllllmx','mmmllhmx','ssshmhmx','ssssmhmx','ssssmhmx','ssssmhmx','ssssmhmx','sssmmxmx','xxxxxmmx'])
+ // Hairline and crown, in the same coordinates for all directions.
+ if(short||n>=13){
+  pair(0,['xxxx','hhhhxx','hhhhhhx','hhhhhhmx','hhhhhhhm','hhhhhhhm','hhhhhhhm','hhhhhhmm','mmmmmmmx'])
+  if(short){
+   const peaks={
+    1:['.......xx.....','....xxxhhx.xx.','...xlhhhhhhx..','.xxlhhhhhhhhmx','xhhhhhhhhhhmx.'],
+    6:['..............','..............','....xxxxxx....','..xhhhhhhhxx..','.xhhhhhhhhhhx.'],
+    7:['..............','......xxx.....','...xxxhhhxx...','.xxlhhhhhhhxx.','xlhhhhhhhhhhxx'],
+    8:['..............','...xxx...xx...','.xxhhmxxxhhxx.','xlhhhhmmhlhhmx','xhhhhhmmhhhhmx'],
+    9:['..............','..xx..xxx.xx..','.xlhxxhlhxhhx.','xhhhlhhhhhhhmx','xhmhhhmmhhmhmx'],
+    10:['..............','..............','.....xxxxx....','...xxhhhhhxx..','..xhhllllhhmx.'],
+    11:['......xxx.....','..xx.xhhx.xx..','.xhhxhlhhxhhx.','xhhhlhhhhhhhmx','xhhhmhhhhhmhhx'],
+    12:['..............','....xxxxxxx...','..xxlhhhhhhx..','.xlhhhhhhhhhx.','xhhhhhhhhhhhmx']
+   }
+   paint(-7,-3,peaks[n])
+   if(n===9||n===11)for(let k of [-1,1]){stack(6*k,4,3,3,x,m,h);stack(7*k,7,3,3,x,m,h)}
+   if(n===6)paint(-6,3,['..ll...ll...','.lhhllhhlhh.','hhhhhhhhhhhh'])
+   if(n===10||n===6)pair(5,['hhhhhhmx','lllllmmx','hhhhmmmx','mmmmmmxx'])
+   else paint(-6,4,['.llhhl...ll.','lhhhl...lhhh'])
+  }
+ }
  if(!side&&(n===0||n===4)){pair(3,['hhhhhlmhlh','hhhhllmhlh','hhhhhlmhlm','hhhlhhmhlm','llllllmhlm','mmmhlhmhmx'])}
  if(back){
- const end=n===5?21:n===2?17:15
+ const end=short?13:n===16?19:n===5?21:n===2?17:15
  r(-7,7,14,end-7,m);r(-6,7,12,end-8,h);r(-5,7,10,1,l)
  for(let i=-5;i<=5;i+=3)r(i,10,1,end-11,'69606e77')
+ if(short){r(-6,12,12,2,x);r(-4,13,8,1,m);if(n===10)r(-8,6,16,2,'435580')}
+ if(n===13||n===17){stack(0,5,4,4,x,m,h);paint(-3,6,['aaGGaa','rraarr']);if(n===13)paint(-3+wind,8,['xlhhhmx','xlhhhmx','xhhhmxx','xhhhmx.','xhhhmx.','xhhhmx.','xhhhmx.','.xhhmx.','.xhmx..','.xmx...'])}
  }else{
- if(n===1){poly(x,-7,4,-4,-1,-4,1,2,-2,2,1,6,-1,6,5);poly(h,-6,4,-4,1,-3,2,1,0,1,3,5,1,5,5)}
- if(n===1||n===2||n===4){pair(7,['lllhhm','hhhmmm','hmhmhm']);if(n===1)r(0,9,1,2,h)}
+ if(short||n>=13){
+  // Expose the brow line instead of painting a solid band across the eyes.
+  r(-5,8,10,6,s);r(-4,14,8,1,s)
+  const bangs={
+   1:['hhmhhhhhhhhh','hmmhhhmmhhhm','mmhhmmshhmmx','mshmsssmsssm','ssmsssssssss'],
+   6:['hhhhhhhhhhhh','mhmmhhmmhhmm','mmssmmssmmss','msssssssssss'],
+   7:['hhhhhhhhhhhm','hhhhhhhhhmhm','hhhhhhmmssmm','hhhhmmsssssm','mhmmssssssss','mmssssssssss'],
+   8:['hhhhhmmhhhhh','hhhhmssmhhhh','hhhmssssmhhh','hhmssssssmhh','hmssssssssmh'],
+   9:['hhmhhhmhhmhh','mmhhmmmhmmhh','smhmmshhmshm','ssmmssmmsssm'],
+   10:['hhhhhllllhhh','hhhhhmmmmhhh','mmmmmssssmmm','mssssssssssm'],
+   11:['hmhhhhhmhhhh','hhmhhhmhhmhh','mmhhmmshhhmm','smhmssshmmss','ssmssssmssss'],
+   12:['hhhhhhhhhhhh','llllllllllll','hhhhhhhhhhhh','hmmhmmhmmhmh','mssmssmssmsm'],
+   13:['hhhmhhhhhhhh','mmhhmhhhhhhm','smhhmmhhhmmm','ssmhmssmmssm'],
+   14:['hhhhhmmhhhhh','llhhmssmhhll','hhhmssssmhhh','mhmmssssmmhm'],
+   15:['hhmhhhmhhmhh','mhhlhmhhhmhh','hmhhmmshhmhm','msmmsssmmsmm'],
+   16:['hhhhhhhhhhhh','hhhhhhhhhhhh','llllllllllll','mmmmmmmmmmmm'],
+   17:['hhhhhhhhhhhh','hhhmhhhhhmhh','hhmshhhmmshh','hmssmmmsssmh']
+  }
+  paint(-6,6,bangs[n])
+  if(n===10){r(-8,5,16,2,'435580');r(-8,5,16,1,'749acc');r(3,5,2,2,col.W)}
+  if(n===12||n===16)paint(4,5,['.gg.','gWWg','.gg.'])
+  if(n===17)paint(-8,4,['aa..aa','arGgra','aa..aa'])
+ }
+ if(n===2||n===4)pair(7,['lllhhm','hhhmmm','hmhmhm'])
  if(side){c.translate(2,0);r(-10,7,9,8,m);r(-9,7,7,7,h);r(-4,9,2,6,m);r(-7,10,3,2,p);r(-6,12,1,2,'b55a61')}
  else pair(9,['.......mpp','.......mst','.......md','.......ma','.......ma'])
+ if(shape===1){
+  r(-5,13,10,2,s);r(-4,15,8,1,ink)
+  r(-5,15,1,1,x);r(4,15,1,1,x)
+ }else if(shape===2){r(-4,13,8,2,s);r(-2,15,4,1,p)}
  for(let k of side?[1]:[-1,1]){
- const a=k===1?2:-4
- if(e===5&&k<0){r(-4,10,3,4,ink);line(-4,10,2,12,ink)}
- else if(blink||e===1||e===3){r(a,12,2,1,ink);if(e===3)r(a,13,2,1,'f8ad9f')}
- else {paint(a,11,['dd','dz','iz','ss']);if(e===2)line(a-1,10,a+1,11,ink);if(e===4)r(a,12,2,1,'fffaf1')}
+  const a=k===1?2:-4
+  const wink=e===1&&(side||k<0)
+  if(shape===1&&!teacher&&e!==2&&!wink)r(a-(k<0?1:0),10,3,1,x)
+  if(e===3)paint(a-1,11,['.dd.','d..d','....','rr..'])
+  else if(wink)paint(a-1,11,['.dd.','d..d'])
+  else if((blink&&e!==1)||e===5)paint(a-1,12,['ddd.','..r.'])
+  else if(e===4)paint(a,10,['dd','WW','dd','WW'])
+  else{
+   if(shape===1)paint(a,11,['dd','xi'])
+   else if(shape===2)paint(a,11,['dd','db','bb'])
+   else paint(a,11,['dd','dz','ii'])
+   if(e===2)line(a-1, k===1?10:9,a+1,k===1?9:10,ink)
+  }
  }
- r(side?3:-1,14,side?1:2,1,e===3?'be555f':p)
- if(e===4)r(5,8,1,3,'69b9e6')
+ const mouth=side?2:-1
+ if(e===3)paint(mouth,13,['aa','rr'])
+ else if(e===4)paint(mouth,13,['dd','ad'])
+ else if(e===1){r(mouth,14,2,1,'a64259');if(!side)r(mouth+2,13,1,1,'a64259');if(!side&&shape!==1)r(-5,13,2,1,'ed918c')}
+ else if(e===2)r(mouth,14,2,1,ink)
+ else r(mouth,14,2,1,shape===1?ink:p)
+ if(e===4)paint(5,7,['.C','CC','CC'])
+ if(e===5)paint(4,5,['GGG','..G','.G.','GGG'])
+ if(teacher){
+  for(let u of side?[1]:[-5,1])paint(u,10,['.bbb.','b...b','g...b','.ggg.'])
+  r(side?-2: -1,11,side?4:2,1,b)
+ }
  }
  c.restore()
 }
@@ -410,38 +505,59 @@ paintYard()
 let outside=true
 
 const $=id=>document.getElementById(id),make=(tag,root)=>root.appendChild(document.createElement(tag))
-const base=()=>({mini:true,skin:0,hair:0,tint:0,face:0,suit:0,dir:0,bob:0})
+const presets=[
+ ['นักเรียน',0,0,0,0],['เบลเซอร์',6,1,1,1],['ออกสำรวจ',7,3,3,1],
+ ['ชมรม',10,5,5,2],['ครูเวท',8,1,6,1],['ครูวิชา',3,0,7,0]
+]
+function usePreset(o,i){
+ const [,hair,tint,suit,shape]=presets[i]
+ Object.assign(o,{hair,tint,suit,shape,face:0,mini:true})
+}
+const base=()=>({mini:true,shape:0,skin:0,hair:0,tint:0,face:0,suit:0,dir:0,bob:0})
 let o=base(),x=180,y=167,zoom=true,target=null,distance=0,walking=false,last=0
 const room=$('room'),g=room.getContext('2d'),world=surface(360,252),p=world.getContext('2d'),tile=surface(48,64),held=new Map()
 function sprite(opt,frame=-1,blink=false){
  let a=tile.getContext('2d');a.clearRect(0,0,48,64);if(opt.mini)chibi(a,opt,frame,blink);else hero(a,opt,frame,blink);return tile
 }
 const refresh=[]
+refresh.push(()=>$('samples').hidden=!o.mini)
+presets.forEach(([name],i)=>{
+ const b=make('button',$('looks')),v=make('canvas',b);v.width=v.height=32
+ make('span',b).textContent=name
+ b.onclick=()=>{usePreset(o,i);update()}
+ refresh.push(()=>{
+ const sample={...base(),skin:o.skin};usePreset(sample,i)
+ const ctx=v.getContext('2d');ctx.clearRect(0,0,32,32);ctx.drawImage(sprite(sample),-8,-30)
+ b.setAttribute('aria-pressed',['hair','suit','tint','shape','face'].every(k=>sample[k]===o[k]))
+ })
+})
 for(let key of ['skin','tint']){
  (key==='skin'?skin:tones).forEach((color,i)=>{
  let b=make('button',$(key));b.style.background='#'+color.split(' ')[key==='skin'?0:1];b.title=(key==='skin'?'สีผิว ':'สีผม ')+(i+1);b.setAttribute('aria-label',b.title);b.onclick=()=>{o[key]=i;update()};refresh.push(()=>b.setAttribute('aria-pressed',o[key]===i))
  })
 }
 for(let [key,title,th,list] of [
- ['suit','UNIFORMS','ชุดนักเรียน',['ขาวทอง','เบลเซอร์','โบแดง','ภาคสนาม','ชุดเวท','กะลาสี']],
- ['hair','HAIR','ทรงผม',['แกละคู่','สั้นตั้ง','บ๊อบ','มวยหยก','มวยคู่','ยาวแสก']],
- ['face','EXPRESSIONS','สีหน้า',['ปกติ','ยิ้มกวน','ดุดัน','ร่าเริง','ตกใจ','ปิดตา']]]){
+ ['suit','OUTFITS','ชุดนักเรียนและอาจารย์',['เดรสทอง','เบลเซอร์','เดรสโบ','นักสำรวจ','คลุมเวท','กะลาสี','ครูเวท','ครูวิชา']],
+ ['hair','HAIR','ทรงผม',['แกละคู่','สั้นปัด','บ๊อบ','มวยหยก','มวยคู่','ยาวแสก','ครอป','ปัดข้าง','แสกกลาง','หยิกสั้น','คาดผม','เซอร์','เห็ด','หางม้า','เปียคู่','ลอนฟู','ฮิเมะ','มวยโบ']],
+ ['shape','FACE','แบบหน้า',['ละมุน','คิ้วเข้ม','ตากลม']],
+ ['face','EXPRESSIONS','สีหน้า',['ปกติ','ขยิบตา','โกรธ','หัวเราะ','ตกใจ','ง่วง']]]){
  let group=make('div',$('groups'));group.className='group';let h=make('h2',group);make('b',h).textContent=title;h.append(th)
- let grid=make('div',group);grid.className='options';grid.id=key
+ if(key==='shape')refresh.push(()=>group.hidden=!o.mini);let grid=make('div',group);grid.className='options';grid.id=key
  list.forEach((name,i)=>{
  let b=make('button',grid),v=make('canvas',b);make('span',b).textContent=name
- v.width=v.height=key==='suit'?38:key==='hair'?39:34
+ if(key==='suit'&&i>=6||key==='hair'&&i>5)refresh.push(()=>b.hidden=!o.mini);v.width=v.height=key==='suit'?38:key==='hair'?39:34
  b.onclick=()=>{o[key]=i;update()}
  refresh.push(()=>{b.setAttribute('aria-pressed',o[key]===i)
+ if(!o.mini&&(key==='suit'&&i>=6||key==='hair'&&i>5||key==='shape'))return
  const ctx=v.getContext('2d');ctx.clearRect(0,0,v.width,v.height)
- if(o.mini){v.width=v.height=key==='suit'?20:key==='hair'?30:20;ctx.drawImage(sprite({...o,dir:0,bob:0,[key]:i}),key==='hair'?-9:-14,key==='suit'?-43:key==='hair'?-30:-33)}else{v.width=v.height=key==='suit'?38:key==='hair'?39:34;ctx.drawImage(sprite({...o,dir:0,bob:0,[key]:i}),key==='suit'?-5:key==='hair'?-4:-7,key==='suit'?-24:key==='hair'?0:1)}
+ if(o.mini){v.width=v.height=key==='suit'?22:key==='hair'?30:20;ctx.drawImage(sprite({...o,dir:0,bob:0,[key]:i}),key==='hair'?-9:key==='suit'?-13:-14,key==='suit'?-42:key==='hair'?-30:-33)}else{v.width=v.height=key==='suit'?38:key==='hair'?39:34;ctx.drawImage(sprite({...o,dir:0,bob:0,[key]:i}),key==='suit'?-5:key==='hair'?-4:-7,key==='suit'?-24:key==='hair'?0:1)}
  })
  })
 }
 
 function update(){refresh.forEach(fn=>fn());$('zoom').textContent=zoom?'ดูเต็มฉาก':'ดูใกล้'}
 const clamp=(n,a,b)=>Math.max(a,Math.min(n,b))
-function camera(){if(zoom&&o.mini)return [clamp(Math.round(x-30),0,300),clamp(Math.round(y-34),0,210),6];return zoom?[clamp(Math.round(x-60),0,240),clamp(Math.round(y-71),0,168),3]:[0,0,1]}
+function camera(){if(zoom&&o.mini)return [clamp(Math.round(x-36),0,288),clamp(Math.round(y-39),0,201),5];return zoom?[clamp(Math.round(x-60),0,240),clamp(Math.round(y-71),0,168),3]:[0,0,1]}
 function render(now){
  let dt=Math.min(.05,(now-last)/1000);last=now
  let dx=0,dy=0
@@ -459,7 +575,7 @@ function render(now){
  if(target){oval(Math.round(target.x),Math.round(target.y),7,3,T);oval(Math.round(target.x),Math.round(target.y),5,2,Y)}
  oval(Math.round(x),Math.round(y),o.mini?8:11,o.mini?2:3,o.mini?'524853':'34183988')
  p.drawImage(sprite(o,f,!walking&&now%3900>3730),Math.round(x)-24,Math.round(y)-59)
- const [u,v,z]=camera();g.imageSmoothingEnabled=false;g.drawImage(world,u,v,360/z,252/z,0,0,360,252)
+ const [u,v,z]=camera();g.imageSmoothingEnabled=false;g.drawImage(world,u,v,360/z,Math.ceil(252/z),0,0,360,Math.ceil(252/z)*z)
  $('status').textContent=(walking?'เดิน':'ยืนพัก')+' · WASD / ลูกศร หรือแตะพื้นเพื่อเดิน'
  requestAnimationFrame(render)
 }
