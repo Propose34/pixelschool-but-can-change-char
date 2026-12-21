@@ -1,0 +1,89 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Pixel School · Rosecourt</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#402342;color:#492545;font: bold 16px Tahoma,sans-serif;overflow:hidden;user-select:none}
+main{position:relative;width:100%;height:100dvh;overflow:hidden}
+canvas{image-rendering:pixelated;display:block}#map{width:100%;height:100%;touch-action:none;outline:none}
+button,select,input{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button,.card,.place{background:#fff5db;border:3px solid #442441;box-shadow:inset 0 3px #fff9,inset 0 -4px #cd825f66,0 3px #442441,0 6px #41223b38;border-radius:14px}
+button,.place{display:flex;align-items:center;justify-content:center;gap:7px;height:48px;padding:0 11px}
+button:active{transform:translateY(2px)}button.active,.send{background:#7b4eac;color:white}
+nav{position:absolute;inset:calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) auto calc(12px + env(safe-area-inset-left));display:flex;gap:8px;align-items:center}
+#talk{background:#74469c;color:#fff7df;padding:0 14px}#faces{padding:0 5px}#faces canvas{width:36px}
+.place{position:relative;margin-left:auto;background:#43243be6;color:#fff4dd;height:38px;font-size:13px;box-shadow:0 2px #442441;border:2px solid #ffdfac;border-radius:18px;max-width:45%;white-space:nowrap}
+.place span{overflow:hidden;text-overflow:ellipsis}.place select{opacity:0;position:absolute;inset:0;width:100%}
+#pop{position:absolute;left:calc(12px + env(safe-area-inset-left));top:calc(74px + env(safe-area-inset-top));padding:12px;width:min(332px,100% - 24px - env(safe-area-inset-left) - env(safe-area-inset-right));background:#fff2d6}
+form,header{display:flex;gap:8px;align-items:center}header{justify-content:space-between;margin:0 2px 8px}header button{height:30px;width:32px;box-shadow:none;border:0;background:#ecd3bc;font-size:21px}
+input{min-width:0;flex:1;background:white;border:2px solid #b98580;border-radius:10px;padding:9px;user-select:text;cursor:text}
+.send{height:44px}.send:disabled{opacity:.55}
+#tray{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#tray button{height:62px;padding:0;background:#ffe1bc;border:2px solid #d39578;box-shadow:0 2px #b37569;border-radius:11px}#tray canvas{width:54px;max-width:100%}#tray button:hover{background:#fffaf0;border-color:#854d93}
+#bubble{position:absolute;z-index:1;pointer-events:none;transform:translate(-50%,-100%);background:#fffdf4;padding:7px 13px;border:3px solid #45213f;border-radius:16px;box-shadow:0 3px #612d4944;max-width:min(255px,78%);width:max-content;overflow-wrap:anywhere;text-align:center;line-height:1.4}
+#bubble canvas{width:54px;height:54px}
+#bubble.face{padding:1px;border-radius:18px}
+@keyframes pop{from{transform:translate(-50%,-85%) scale(.6)}}
+#pad{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom));left:calc(18px + env(safe-area-inset-left));width:108px;height:108px;touch-action:none;background:#39213f80;border:3px solid #fff5dabb;border-radius:50%;display:grid;place-items:center;box-shadow:0 2px 0 #46233c77}
+#pad b{width:46px;height:46px;pointer-events:none;border-radius:50%;background:#ffebc6;border:3px solid #522e4d;box-shadow:inset 0 -5px #db927a,0 3px #45214377;display:grid;place-items:center;color:#aa5d61;font-size:22px}
+#pad i{position:absolute;inset:4px;text-align:center;color:#fff4da;font:14px sans-serif;pointer-events:none}
+[hidden]{display:none!important}nav,#pop{z-index:3}
+@media(max-height:450px){#pad{width:88px;height:88px;bottom:10px}#pop{top:68px}#tray button{height:50px}#tray canvas{width:48px}}
+</style>
+<style>
+:root{--ink:#40233e;--plum:#633990;--cream:#fff3da;--line:#e1b59b}
+body{font-family:Tahoma,Arial,sans-serif}
+button{transition:background .12s;cursor:pointer}button:hover{filter:brightness(1.06)}button:focus-visible,select:focus-visible{outline:3px solid #48c6ea}
+nav{align-items:center;pointer-events:none}nav>*{pointer-events:auto}
+#talk,#faces,.quick button,#who{height:50px;border-radius:15px}
+#talk{background:#653b90}#faces{width:52px}
+#who{margin-left:auto;background:#40243ef2;color:#ffefd6;font-size:16px;gap:6px;box-shadow:inset 0 2px #fff3,0 3px #321f36}
+#who:before,.dot{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#77eba3;box-shadow:0 0 0 2px #315646}
+.place{margin-left:0;height:46px;background:#40243eef;box-shadow:0 3px #40243e;border:2px solid #ffda92;font-size:14px}
+.quick{position:absolute;right:calc(16px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));display:flex;gap:10px}
+.quick button{font-size:14px;gap:6px;padding:0 12px;height:56px}
+.quick canvas,#who canvas{width:32px}
+#buddy{background:#fadc86}
+#tools{position:absolute;z-index:5;right:calc(12px + env(safe-area-inset-right));bottom:calc(92px + env(safe-area-inset-bottom));width:min(354px,100% - 24px);max-height:calc(100dvh - 112px - env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;padding:14px;background:var(--cream);border-radius:20px;scrollbar-width:thin}
+#tools header{font-size:18px;margin-bottom:10px}header button{width:36px;height:36px}
+#tools p{font-size:14px;line-height:1.6;font-weight:400;margin:8px 0}#tools small{font-size:12px;color:#81566a;font-weight:400}
+#tools[data-tool=who]{top:calc(75px + env(safe-area-inset-top));bottom:auto}
+.person{display:flex;align-items:center;gap:12px;font-size:15px;border-bottom:1px solid #e7c3a9;padding:4px}
+.person canvas{width:36px}.person .dot{margin-left:auto;margin-right:8px}.person small{margin-left:4px}
+#heroRow{display:flex;align-items:center;gap:14px;background:#f1dbcb;border-radius:12px;padding:6px 14px;margin-bottom:10px}
+#heroRow canvas{width:83px}#heroRow div{flex:1}#heroRow button,#topics button{height:38px;font-size:13px;display:inline-flex;padding:0 11px;border:2px solid #855675;border-radius:10px;box-shadow:0 2px #855675}
+#heroRow button{margin-top:8px}button[aria-pressed=true],#tools button.chosen{background:var(--plum);color:white}
+#topics{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}#answer{background:#fffdf5;padding:12px;border-radius:10px;border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}
+#tabs{display:flex;gap:4px;margin:10px 0}
+#tabs button{flex:1;font-size:12px;padding:0;height:40px;border:0;border-radius:9px;box-shadow:none;background:#ecd2bd}
+#options{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;max-height:180px;overflow:auto;scrollbar-width:thin;padding-bottom:3px}
+#options button{height:62px;background:#fffcf1;border:2px solid #e3bc9e;box-shadow:none;border-radius:10px;padding:0}
+#options canvas{width:48px;max-width:100%}#options button[aria-pressed=true]{border:3px solid #7542a0;background:#e8d7fa}
+#options i{height:30px;width:30px;border:2px solid #452741;border-radius:50%}
+#tools footer{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+#tools footer button{height:42px;font-size:14px}
+#pad{opacity:.86}#pad:hover{opacity:1}
+#pop{z-index:6}
+#bubble{z-index:4;white-space:pre-wrap}
+@media(max-width:520px){nav{gap:6px}.place{font-size:12px;padding:0 8px;min-width:0}#who{padding:0 9px;font-size:14px}#who canvas{display:none}#talk{padding:0 10px;font-size:15px}.quick button{flex-direction:column;gap:0;font-size:12px;min-width:65px;height:68px;padding:0 9px}.quick canvas{width:36px}#tools{bottom:calc(102px + env(safe-area-inset-bottom))}#tools:not([hidden])~*{pointer-events:none}}
+@media(max-height:560px){#tools,#tools[data-tool=who]{top:8px;bottom:auto;max-height:calc(100dvh - 18px);width:320px}#heroRow canvas{width:48px}#heroRow{margin-bottom:4px}#options{max-height:92px}#tools{padding:10px}#tools header{margin-bottom:5px}#tabs{margin:6px 0}#tools footer{margin-top:4px}.person canvas{width:27px}}
+#tray button:last-child{grid-column:span 2}
+#tray{max-height:calc(100dvh - 160px);overflow:auto;padding:0 0 3px}
+#tools:not([hidden]){z-index:7}#bubble{z-index:2}
+@media(max-height:450px){#tray{grid-template-columns:repeat(6,1fr)}#tray canvas{width:40px}}
+@media(max-width:360px){nav{left:6px;right:6px;gap:4px}.place{font-size:11px;padding:0 5px}#talk{padding:0 7px}#who{padding:0 7px}#faces{width:45px}#topics button{padding:0 6px}#heroRow{padding:6px}#heroRow canvas{width:56px}}
+@media(max-height:650px){#tools[data-tool=buddy]{top:6px;bottom:auto;max-height:calc(100dvh - 12px)}}
+</style><main><canvas id="map" tabindex="0" aria-label="แตะพื้นเพื่อเดิน"></canvas>
+<div id="bubble" hidden role="status"></div>
+<div id="pad" aria-label="ลากเพื่อเดิน"><i>▲</i><i style="transform:rotate(90deg)">▲</i><i style="transform:rotate(180deg)">▲</i><i style="transform:rotate(270deg)">▲</i><b>✦</b></div>
+<nav><button id="talk" aria-expanded="false"><svg width="24" height="22" viewBox="0 0 24 22"><path fill="#fff3db" d="M2 1H22V3H24V16H22V18H10L5 22H3V18H2V16H0V3H2Z"/><path fill="#76449b" d="M5 8h3v3H5zm6 0h3v3h-3zm6 0h3v3h-3z"/></svg>แชท</button><button id="faces" aria-label="อีโมจิ" aria-expanded="false"></button><button id="who" aria-label="คนในห้อง">5</button><label class="place"><span id="room"></span> ▾<select id="maps" aria-label="เปลี่ยนสถานที่"></select></label></nav>
+<section class="card" id="pop" hidden><header><span id="title"></span><button id="close" aria-label="ปิด">×</button></header>
+<form id="chat"><input id="line" maxlength="48" autocomplete="off" placeholder="พิมพ์ข้อความสั้น ๆ" aria-label="ข้อความ" enterkeyhint="send"><button class="send" disabled>ส่ง</button></form><div id="tray" hidden></div></section><button id="stand" hidden style="position:absolute;bottom:102px;right:16px">ลุกขึ้น</button><div class="quick"><button id="dress">แต่งตัว</button><button id="buddy">Buddy</button></div>
+<section class="card" id="tools" hidden><header><span id="heading"></span><button id="exit" aria-label="ปิดหน้าต่าง">×</button></header>
+<div id="people" hidden></div>
+<div id="ward" hidden>
+<div id="heroRow"><canvas id="model" width="54" height="68"></canvas><div><span id="choice"></span><br><small id="role"></small></div></div>
+<select id="looks" aria-label="ลุคตัวอย่าง" style="width:100%;border-radius:8px;padding:6px"><option value="">ลองลุคนักเรียน / อาจารย์</option></select><div id="tabs"></div><div id="options"></div><footer><button id="undo">คืนชุดเดิม</button><button class="send" id="done">เรียบร้อย</button></footer></div>
+<div id="help" hidden><small>เดโมส่วนตัว · ตอบจากตัวอย่างในเครื่อง</small><p id="answer" role="status">ติดตรงไหนอยู่? เลือกหัวข้อหรือพิมพ์คำถามได้เลย</p><div id="topics"></div><form id="ask"><input id="query" autocomplete="off" maxlength="100" placeholder="ถาม Buddy…" aria-label="ถาม Buddy"><button class="send">ถาม</button></form></div></section></main>
+<script src="sprites.js"></script>
+<script src="materials.js"></script>
+<script src="maps.js"></script>
+<script src="game.js"></script>
+</html>

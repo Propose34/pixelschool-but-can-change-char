@@ -1,5 +1,11 @@
 # Pixel School
 
+## [Rosecourt · 10 ฉาก](maps/rosecourt)
+
+เปิด `maps/rosecourt/index.html` ในเบราว์เซอร์ได้เลย ดู [ภาพทุกห้องและตำแหน่งไฟล์](maps/rosecourt/README.md)
+
+[![สนามเวทมนตร์](maps/rosecourt/previews/00-Playground.png)](maps/rosecourt)
+
 ## Little Student V5 กับ Chibi
 
 | [Little Student V5](characters/little-student-v5) | [Chibi](characters/chibi) |
