@@ -1,4 +1,17 @@
-# Pixel School — Blue Mage V2
+# Pixel School
+
+## Little Student V5 กับ Chibi
+
+| [Little Student V5](characters/little-student-v5) | [Chibi](characters/chibi) |
+| --- | --- |
+| ![Little Student V5](characters/little-student-v5/views.png) | ![Chibi](characters/chibi/views.png) |
+| [Sprite sheet · 80 × 88 px ต่อเฟรม](characters/little-student-v5/Student-80x88.png) | [Sprite sheet · 48 × 64 px ต่อเฟรม](characters/chibi/Chibi-48x64.png) |
+
+[ดาวน์โหลด ZIP](https://github.com/Propose34/pixelschool-but-can-change-char/archive/refs/heads/main.zip) แล้วแตกไฟล์ เปิด `characters/index.html` เพื่อเลือกตัวละคร หรือเปิด `index.html` ในโฟลเดอร์ของรุ่นที่ต้องการได้เลย ไม่ต้องติดตั้งอะไรเพิ่ม
+
+ทั้งสองรุ่นเดินได้ 4 ทิศ เปลี่ยนชุดและทรงผมได้ กด Sprite Sheet เพื่อบันทึกชุดที่เลือกเป็น PNG แต่ละแถวมีท่ายืน 4 เฟรม ตามด้วยท่าเดิน 8 เฟรม
+
+## Blue Mage V2
 
 เดโมแต่งตัวละคร Pixel Art เขียนด้วย JavaScript และ Canvas 2D ลองเปลี่ยนทรงผม สีผม เสื้อ และกางเกงแยกกันได้ทั้งตอนเดินและตอนนั่ง
 
