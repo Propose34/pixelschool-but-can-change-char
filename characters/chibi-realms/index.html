@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixel School · Chibi Realms</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#232442 0,transparent 65%),#0d1020;color:#fff6df;font:15px/1.5 system-ui,'Leelawadee UI',sans-serif}main{max-width:1130px;padding:24px;margin:auto}
+header,aside,.row,.caption,.controls,.picker{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.caption,.controls,aside{justify-content:space-between}
+header{margin-bottom:20px}small{font:bold 12px monospace;letter-spacing:2px;color:#f3be77}h1,h2{margin:0;font-family:Georgia,serif;font-weight:bold}h1{font-size:clamp(31px,4vw,43px);line-height:1.2}h2{font-size:clamp(17px,2vw,23px)}button,select{font:inherit;cursor:pointer;color:inherit;border:1px solid #424963;background:#20263d;padding:8px 14px;border-radius:9px}button:hover,select:hover{border-color:#d4c7ff}button[aria-pressed=true],#save{background:#ffda95;color:#292036;border-color:#ffe3b2;font-weight:bold}section{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+article{border:2px solid #414661;border-radius:15px;overflow:hidden;background:#191c32;cursor:pointer;transition:border-color .2s}
+article.active{border-color:var(--tone);box-shadow:0 0 26px var(--glow)}article:hover{border-color:var(--tone)}
+canvas{image-rendering:pixelated;width:100%;display:block;touch-action:none}article canvas:focus-visible{outline:3px solid white;outline-offset:-4px}
+.caption{padding:13px 15px;color:var(--tone);gap:4px}.caption span{font-size:13px;color:#d9ddef}
+.controls{margin-top:18px;border-block:1px solid #383d57;padding:16px 0}.row{gap:6px}.row button{min-width:43px}
+aside{margin-top:16px}.picker{gap:7px}b{font-size:14px;color:#d1cfea;margin-right:6px}.swatch{padding:0;height:29px;width:29px;border-radius:50%;background:var(--color)!important;border:3px solid #131627}.swatch[aria-pressed=true]{outline:2px solid #fff2cf;border-color:#16182d}p{font-size:14px;color:#b5b9d5}#save{font-size:14px}#frame{color:#b6c4e6;font:14px monospace}
+@media(max-width:830px){main{padding:14px}section{gap:7px}.caption{padding:8px;display:block}.caption span{font-size:12px}select{max-width:140px}}
+@media(max-width:620px){section{grid-template-columns:repeat(2,1fr)}article.active{grid-column:span 2;order:-1}article.active canvas{width:100%;max-width:348px;margin:auto}h2{font-size:16px}.caption{padding:6px 10px}header{margin-bottom:12px}article.active .caption{display:flex}button,select{padding:7px 10px}#frame{display:none}aside{gap:14px}.controls{margin-top:10px;padding:10px 0}#save{width:100%}}
+
+#closet{--tone:#a6f4bf;--tint:#274940;margin-top:14px}
+#closet[data-theme="0"]{--tone:#ffcf92;--tint:#503564}
+#closet[data-theme="1"]{--tone:#99e3ff;--tint:#303b63}
+.rackHead,#tabs{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.rackHead h2{color:var(--tone);font:650 17px system-ui;margin-right:12px}
+#tabs button,#hatToggle{font-size:14px;padding:7px 15px}
+#hatToggle{margin-left:auto;color:var(--tone);border-color:var(--tone);background:transparent}
+#tabs button[aria-pressed=true],#hatToggle:hover{background:var(--tone);color:#12172a;border-color:var(--tone)}
+#note{color:#c9cee7;font-size:14px;margin:9px 0 11px;word-spacing:1px}
+#outfits{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+[data-slot="bottom"] #outfits{grid-template-columns:repeat(8,minmax(0,1fr))}
+#outfits button{position:relative;display:grid;justify-items:center;gap:4px;align-items:center;min-width:0;background:radial-gradient(ellipse at top,var(--tint),#191f32);border:1px solid #435065;border-radius:12px;padding:5px 1px 9px;font-size:14px;color:#edf2fc}
+#outfits canvas{width:100%;height:88px;object-fit:contain;touch-action:auto}
+#outfits span{line-height:1.35;text-wrap:balance}
+#outfits button:hover{border-color:var(--tone)}
+#outfits button[aria-pressed=true]{border-color:var(--tone);box-shadow:inset 0 0 0 1px var(--tone);background:var(--tint);color:var(--tone)}
+#outfits button[aria-pressed=true]::after{content:"✓";position:absolute;right:8px;top:3px;color:var(--tone)}
+@media(min-width:900px) and (max-height:900px){main{padding-block:12px}header{margin-bottom:12px}article canvas{height:clamp(255px,31vh,280px);object-fit:cover;object-position:center 75%}.controls{margin-top:12px;padding:10px 0}.caption{padding:8px 14px}aside{margin-top:10px}h1{font-size:34px}}
+@media(max-width:920px){#outfits{grid-template-columns:repeat(3,1fr);gap:6px}[data-slot="bottom"] #outfits{grid-template-columns:repeat(4,minmax(0,1fr))}#outfits button{font-size:13px}#note{font-size:13px}}
+@media(max-width:700px){
+ main{padding:10px}header{gap:8px;margin-bottom:9px}h1{font-size:24px}small{font-size:10px}
+ header button,.row button,#save{padding:7px 9px;font-size:13px}header .row{gap:4px}
+ #views{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ #views article{display:contents}
+ #views article:not(.active) canvas,.caption span{display:none}
+ #views article.active canvas{grid-column:1/-1;grid-row:2;height:clamp(212px,71vw,280px);max-width:380px;object-fit:cover;object-position:center 75%;margin:auto;border-radius:10px}
+ .caption{border-radius:8px;background:#1d243c;text-align:center;border:1px solid #383d57;cursor:pointer;display:grid;align-items:center;padding:5px}
+ .active .caption{border-color:var(--tone);background:var(--glow)}
+ .caption h2{font-size:14px;text-align:center}#views article.active .caption{display:grid}
+ .controls{margin-top:6px;padding:7px 0;gap:6px}#turn b,#frame{display:none}#save{width:auto}
+ #closet{margin-top:10px}#tabs{order:3;display:grid;width:100%;grid-template-columns:1fr .8fr 1.8fr .8fr;gap:4px}
+ #tabs button,#hatToggle{padding:7px 2px;font-size:13px}#hatToggle{padding:5px 12px}
+ #outfits canvas{height:65px}#outfits button{padding:3px 0 6px;font-size:12px}
+ #outfits button[aria-pressed=true]::after{top:1px;right:4px}
+ #note{margin:6px 0;font-size:12px}aside{gap:12px}.picker{gap:6px}
+}
+body{min-height:100vh}
+#views article:focus-visible .caption{outline:2px solid var(--tone);outline-offset:-2px}
+@media(max-width:700px){
+ #views article.active canvas{max-width:min(380px,100%)}#views .caption{justify-content:center}
+ .controls .row button{min-width:37px;padding:7px}
+ #save{font-size:12px;margin-left:auto}
+}
+@media(max-width:390px){#next{font-size:12px;padding-inline:4px}.controls .row{gap:3px}}
+#revert{font-size:14px;background:transparent;border:0;text-decoration:underline;text-underline-offset:4px;color:var(--tone);padding:5px 6px;margin-left:auto}
+#revert:not([hidden])+#hatToggle{margin-left:0}
+#outfits canvas{object-fit:contain}
+#closet[data-slot=bottom] canvas{height:77px}
+#closet[data-slot=top] canvas{height:78px}
+@media(max-width:920px){.rackHead h2{font-size:15px;margin-right:4px}#revert{font-size:12px}#tabs button{padding-inline:9px}}
+@media(max-width:700px){#tabs button{padding-inline:1px}#closet[data-slot=bottom] canvas{height:53px}#closet[data-slot=top] canvas{height:60px}}
+[hidden]{display:none!important}
+#wingTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+#custom{border-radius:50%;width:29px;height:29px;overflow:hidden;display:block;background:conic-gradient(#ff7371,#ffd343,#4fed99,#45aaff,#a477ff,#ff7371);border:3px solid #15182c}
+#custom.active{outline:2px solid #fff2cf}
+#tintWheel{opacity:0;width:100%;height:100%;cursor:pointer;padding:0}
+#custom:focus-within{outline:2px solid white}
+#glow button{padding:5px 12px;font-size:14px}
+#glow button[aria-pressed=true]{background:var(--tone);border-color:var(--tone);color:#112539}
+[data-slot="wing"] #outfits button{background:#111932}
+[data-slot="wing"] #outfits button[aria-pressed=true]{background:#183741}
+[data-slot="race"] #outfits{grid-template-columns:repeat(4,minmax(0,1fr))}
+#closet[data-slot="wing"] canvas{height:88px}
+#closet[data-slot="race"] canvas{height:108px}
+#note{min-height:22px}
+#tabs button{padding:7px 13px}
+#single,#dim{font-size:14px}
+@media(max-width:940px){.controls{gap:6px}#tabs button{padding:7px 6px}.controls button{padding-inline:7px}}
+@media(max-width:700px){
+ #tabs{grid-template-columns:repeat(3,1fr) 1.8fr 1fr;gap:4px}
+ #closet[data-theme="0"] #tabs{grid-template-columns:1fr 1fr 1.8fr 1fr}
+ #tabs button{font-size:12px;padding:7px 0}
+ #wingTools{gap:8px;margin-top:10px}
+ #wingColors{gap:4px}
+ #wingTools .swatch,#custom{width:clamp(23px,7vw,29px);height:clamp(23px,7vw,29px)}
+ #wingTools b{margin-right:0;font-size:12px}
+ #wingTools .picker{gap:4px}
+ #glow button{padding:4px 10px;font-size:13px}
+ #note{min-height:0;font-size:12px}
+ #closet[data-slot="wing"] canvas{height:65px}
+ #closet[data-slot="race"] canvas{height:80px}
+ #single,#dim{font-size:12px}
+ .controls{justify-content:space-between}
+ #views article.active canvas{height:clamp(200px,61vw,256px);object-position:center 68%}
+}
+@media(max-width:370px){#tabs button{font-size:11px}#wingColors{gap:2px}#closet[data-slot="race"] canvas{height:65px}}
+#wingColors .swatch{padding:0;min-width:0;flex:none;aspect-ratio:1}
+#custom{flex:none}
+@media(max-width:700px){
+ #wingTools .picker{flex-wrap:nowrap}
+ #wingTools .swatch,#custom{width:clamp(22px,7.25vw,30px);height:clamp(22px,7.25vw,30px)}
+ #wingColors{gap:clamp(2px,1vw,6px);flex-wrap:nowrap}
+ #wingTools{margin-top:8px}
+ #wingTools .row button.swatch{min-width:0}
+ .controls{display:grid;grid-template-columns:auto 1fr auto;gap:6px}
+ .controls .row:last-child{grid-column:2/-1;grid-row:2;justify-self:end}
+ .controls #dim{grid-column:1;grid-row:2;justify-self:start}
+ .controls .row:nth-child(2){grid-column:2/-1;justify-self:end}
+ header small{font-size:9px;letter-spacing:1.25px}
+ #wingTools .picker b{font-size:11px}
+}
+#views #forestView canvas{object-fit:fill;height:auto;aspect-ratio:144/132}
+@media(min-width:900px) and (max-height:900px){#views article canvas{height:auto}}
+@media(max-width:700px){#views #forestView.active canvas{max-width:310px}#turn button{font-size:12px;padding-inline:4px}}
+</style>
+<main><header><div><small>✦ PIXEL SCHOOL  /  FINAL</small><h1>Chibi Realms</h1></div><div class="row"><button id="idle">ยืนพัก</button><button id="move">เดิน</button><button id="fly">บิน / ลอย</button><button id="pause">Ⅱ หยุด</button></div></header>
+<section id="views"></section>
+<div class="controls"><div id="turn" class="row"><b>ทิศทาง</b></div><div class="row"><span id="frame"></span><button id="next">เฟรมถัดไป</button></div><button id="dim">พื้นมืด</button><div class="row"><button id="single">↓ รูป PNG</button><button id="save">↓ Sprite sheet</button></div></div>
+<div id="closet">
+<div class="rackHead"><h2>ชุดเอลฟ์</h2><div id="tabs" role="group" aria-label="หมวดเสื้อผ้า"></div><button hidden id="revert"></button><button id="hatToggle">ถอดหมวก</button></div>
+<div id="wingTools" hidden>
+ <div class="picker"><b>สีปีก</b><div class="row" id="wingColors"></div><label id="custom" title="เลือกสีเอง"><input type="color" id="tintWheel" aria-label="เลือกสีปีกเอง"></label></div>
+ <div class="row" id="glow"><b>Glow</b></div>
+</div>
+<div id="note" aria-live="polite"></div>
+<div id="outfits" role="group" aria-label="เลือกชุด"></div>
+</div>
+<aside><div class="picker"><b>ทรงผม</b><select id="hair" aria-label="ทรงผม"></select><select id="face" aria-label="สีหน้า"></select></div><div class="picker" id="hairs"><b>สีผม</b></div><div class="picker" id="skins"><b>สีผิว</b></div><button id="reset">คืนค่า</button></aside>
+<p>เอลฟ์บินเหนือพื้น • นักเวทเดิน • ลูกเรือเลือกเดินหรือลอยตัวได้ • กด WASD หรือลูกศรค้างเพื่อขยับ • แตะฉากเพื่อเคลื่อนที่ • Space หยุดดูท่า</p></main>
+<script src="chibi.js"></script><script src="landscape.js"></script><script src="demo.js"></script></html>

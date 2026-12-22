@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="th">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pixel School • Blue Mage II</title>
+  <link rel="stylesheet" href="src/style.css" />
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <span>✦</span>
+          <div>
+            <small>PIXEL SCHOOL &nbsp; / &nbsp; MAGIC ACADEMY</small>
+            <h1>Blue Mage II</h1>
+          </div>
+        </div>
+        <div class="export">
+          <button id="sheet">↓ Sprite Sheet</button> <button id="save">↓ PNG</button>
+        </div>
+      </header>
+      <section>
+        <div class="stage">
+          <canvas
+            id="room"
+            width="360"
+            height="252"
+            tabindex="0"
+            aria-label="ห้องแต่งตัว เดินด้วยปุ่มลูกศรหรือแตะพื้น"
+          ></canvas>
+          <div class="tools">
+            <div class="pad">
+              <button data-dir="1">←</button><button data-dir="3">↑</button><button data-dir="0">↓</button
+              ><button data-dir="2">→</button>
+            </div>
+            <button id="sit">นั่งเก้าอี้ · E</button><button id="zoom">ขยายตัว</button>
+          </div>
+        </div>
+        <aside>
+          <div class="row">
+            <h2>ตู้เสื้อผ้า</h2>
+            <button id="reset">กลับชุดเดิม</button>
+          </div>
+          <div class="group">
+            <div class="row"><b>สีผิว</b><span id="skinName"></span></div>
+            <div id="skin" class="opts"></div>
+          </div>
+          <div class="tabs">
+            <button id="tabHair">ทรงผม 25</button><button id="tabTop">เสื้อ 12</button
+            ><button id="tabLeg">กางเกง 10</button>
+          </div>
+          <div id="hairPanel">
+            <div class="row"><b>สีผม</b><span id="tintName"></span></div>
+            <div id="tint" class="opts"></div>
+            <div class="row"><b>ทรงผม</b><span id="hairName"></span></div>
+            <div id="hair" class="opts"></div>
+          </div>
+          <div id="suitPanel" hidden>
+            <div class="row"><b>เสื้อ</b><span id="suitName"></span></div>
+            <div id="suit" class="opts"></div>
+          </div>
+          <div id="pantsPanel" hidden>
+            <div class="row"><b>กางเกง</b><span id="pantsName"></span></div>
+            <div id="pants" class="opts"></div>
+            <p>เสื้อคลุมยาวจะบังช่วงขา ลองเลือกเสื้อสั้นเพื่อดูรายละเอียดกางเกง</p>
+          </div>
+
+          <div class="row access">
+            <button id="hat">หมวกแม่มด</button><button id="glasses">แว่นกลม</button
+            ><button id="random">สุ่มลุค</button>
+          </div>
+        </aside>
+      </section>
+      <footer>
+        <span
+          >เดินด้วย WASD / ลูกศร หรือแตะพื้น &nbsp; · &nbsp; แตะเก้าอี้เพื่อนั่ง &nbsp; · &nbsp; Esc
+          เพื่อลุก</span
+        ><span id="note" aria-live="polite"></span>
+      </footer>
+    </main>
+    <script src="src/pixels.js"></script>
+    <script src="src/character.js"></script>
+    <script src="src/room.js"></script>
+    <script src="src/movement.js"></script>
+    <script src="src/controls.js"></script>
+  </body>
+</html>
