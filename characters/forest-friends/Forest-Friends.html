@@ -1,0 +1,429 @@
+<!doctype html><html lang="th"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forest Friends · Pixel School</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0e2425;color:#ffefd0;font:16px/1.45 system-ui,"Leelawadee UI",sans-serif}
+main{max-width:1120px;margin:0 auto;padding:26px 20px}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+small{font:bold 12px monospace;color:#a3df9b;letter-spacing:2px}
+h1{margin:3px 0 0;font:700 clamp(32px,4vw,48px)/1.15 Georgia}
+button,a{font:inherit;font-weight:600;color:inherit;border:1px solid #406157;border-radius:10px;background:#173633;padding:9px 16px;cursor:pointer;text-decoration:none}
+button:hover,a:hover,button:focus-visible,a:focus-visible{border-color:#ffe19a}
+button[aria-pressed=true],#save{background:#ffd884;color:#24281c;border-color:#ffe8ad}
+canvas{display:block;image-rendering:pixelated}
+#grove{width:100%;margin:20px 0 13px;border-radius:14px;box-shadow:0 4px #061719;touch-action:none;cursor:crosshair}
+#picker{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:20px 0}
+#picker button{display:grid;justify-items:center;gap:6px;padding:8px 0 12px;font-size:16px;min-width:0}
+#picker button[aria-pressed=true]{background:#2a5240;color:#ffe399;box-shadow:inset 0 0 0 1px #ffe399}
+#picker canvas{width:min(108px,100%)}
+p{font-size:14px;color:#bbd4bf}#detail{font-size:15px;color:#b6e3ba}
+#dirs button{min-width:44px;padding:8px 12px}
+@media(max-width:700px){main{padding:15px 10px}.row{gap:5px}#picker{gap:5px;margin:13px 0}#picker button{font-size:13px}button,a{padding:8px 10px;font-size:14px}small{letter-spacing:1px}#grove{margin-top:12px}#detail{font-size:13px}}
+</style></head>
+<body><main><header><div><small>PIXEL SCHOOL / ENCHANTED FOREST</small><h1>Forest Friends</h1></div>
+<div class="row"><button id="all">ดูครบ 5 ตัว</button><button id="idle">พัก</button><button id="move">เดิน</button><button id="pause">หยุดภาพ</button></div></header>
+<canvas id="grove" width="360" height="156" aria-label="ลานป่า แตะเพื่อเคลื่อนที่"></canvas>
+<nav><div class="row" id="dirs"></div><span id="detail"></span><div class="row"><button id="png">PNG พื้นใส</button><button id="save">Sprite sheet ↓</button></div></nav>
+<div id="picker"></div><p>เลือกสัตว์เพื่อดูตัวใหญ่ขึ้น แล้วแตะพื้นหรือกด WASD / ลูกศรเพื่อขยับ กดดูครบ 5 ตัวเพื่อเทียบขนาดกัน</p>
+</main><script>// Pixel School · Forest Friends. Frame size 48 × 64, anchor (24,57).
+const ForestFriends=(()=>{
+const ids=['monkey','fox','rabbit','fawn','owl']
+const names=['ลิงน้อย','จิ้งจอก','กระต่าย','กวางน้อย','นกฮูก']
+const colors=[
+ '623035 995032 c5783e efaa59 ffd59a','762e32 c04b21 f87a28 ffad44 fff0c6',
+ '99728d dda6a1 ffe5d9 fffbf1 fffef4','6a373a a45b36 d0834a f5bc70 ffe5ab',
+ '342749 47416d 62619c 9b98cc ffdfab'
+]
+function draw(which=0,dir=0,frame=0,move=false){
+ const id=typeof which==='string'?ids.indexOf(which):which
+ if(!ids.includes(ids[id])||![0,1,2,3].includes(dir))throw Error('Unknown animal or direction')
+ const [D,S,M,H,B]=colors[id].split(' ')
+ const pal={k:'2a1b2b',D,S,M,H,B,p:'f48b77',P:'c15253',c:'fff1c9',w:'fffdf4',u:'f5b569',g:'ffda50',a:'ef9b26',v:'2b6047',l:'6dbd42',L:'c8ed59',t:'1e9682',T:'74efd0',R:'922341',r:'e44145',h:'ff8360',x:'442d3c',b:'6f4145'}
+ const canvas=document.createElement('canvas')
+ canvas.width=48;canvas.height=64
+ const ctx=canvas.getContext('2d')
+ ctx.translate(24,57);if(dir===1)ctx.scale(-1,1)
+ const f=frame&7,side=dir===1||dir===2,back=dir===3,blink=!move&&f===6
+ const mon=id===0,fox=id===1,bun=id===2,deer=id===3,owl=id===4
+ const phase=[0,1,2,1,0,-1,-2,-1][f],stride=move?phase:0
+ const lift=owl?(move?7+[0,1,2,2,1,0,-1,-1][f]:0):bun&&move?[0,1,3,4,3,1,0,0][f]:0
+ const bob=move?(bun||owl?0:[0,0,1,0,0,0,1,0][f]):[0,0,1,1,1,0,0,0][f]
+ const approaching=move&&dir===0&&!owl
+ const crouch=approaching&&bun?[1,0,0,0,0,0,1,2][f]:0
+ const y=-lift-bob-(mon||owl?2:3)+crouch
+ function r(x,y,w,h,c){ctx.fillStyle='#'+pal[c];ctx.fillRect(x,y,w,h)}
+ function bit(x,y,rows){rows.split(' ').forEach((row,j)=>{for(let i=0;i<row.length;i++)if(row[i]!=='.')r(x+i,y+j,1,1,row[i])})}
+ function pair(fn){ctx.save();fn(1);ctx.scale(-1,1);fn(-1);ctx.restore()}
+ function disk(x,y,rx,ry,col){for(let j=-ry;j<=ry;j++){let a=Math.round(rx*Math.sqrt(1-j*j/(ry+.2)**2));r(x-a,y+j,2*a+1,1,col)}}
+ function round(x,y,rx,ry,outline,fill){disk(x,y,rx,ry,outline);disk(x,y,rx-1,ry-1,fill)}
+ function eye(x,y){
+  if(blink){r(x,y+1,2,1,'k');return}
+  bit(x,y,owl?'kkk kwk kkk .a.':'kk wk kk')
+ }
+ function leaf(x,y){
+  bit(x,y,'......vv vv..vvLl vLvvLLlv .vlvllv. ..vvvv.. ...v....')
+ }
+ function tail(){
+  const sway=move?stride:Math.sign(phase)
+  if(mon){
+   // Curled tip, anchored at the lower back.
+   const tx=side?-16:-15
+   bit(tx,y-12+sway,'.kkkkk.. kHMMMkk. kMSkSMk. kMk.kMk. kMSkkSk. .kSSSk.. ..kkk...')
+   bit(tx+5,y-9+sway,'..kk .kMk .kMk')
+   r(tx+6,y-7+sway,3,5-sway,'k');r(tx+7,y-7+sway,1,5-sway,'M')
+   bit(tx+6,y-4,'kMMkkkkk kSMMMMMk .kSSSSSk ..kkkkkk')
+  }else if(fox&&!back){
+   bit(side?-17:-14,y-11+sway,'kk........ kck....... kcckk..... kcccMkk... kccMHHMk.. .kMMHHMMk. .kSMMMMMMk ..kSMMMMMk ...kSSSSSk ....kkkkk.')
+   bit(-9,y-5,'..kkkkkk .kMMMMMk kSMMMMMk .kSSSSk. ..kkkk..')
+  }else if(side&&bun)round(-7,y-5,3,3,'k','H')
+  else if(side&&deer)bit(-10,y-8,'kkk.. kBHkk .kMMk ..kSS')
+ }
+ // Front walk. The far pair lands higher in the image, behind the chest.
+ function hindLegs(){
+  if(mon)return
+  if(bun){
+   pair(()=>{
+    const tucked=lift>=3
+    bit(3,-lift-(tucked?9:7),tucked?
+     'kkk.. kMMk. kHHk. kMHk. .kk..':
+     'kkk.. kMMk. kHHk. kHHk. kMHk. kMMMk .kkk.')
+   })
+   return
+  }
+  pair(sign=>{
+   const t=(f+(sign===1?0:4))%8
+   const foot=-[3,2,2,2,3,4,4,4][t]
+   const x=[3,4,4,4,3,2,2,2][t]
+   r(x,-8,3,foot+8,'k')
+   r(x+1,-7,1,foot+6,'D')
+   bit(x,foot-3,'kSk kDk kkk')
+  })
+ }
+ function foreLegs(){
+  if(bun){
+   pair(()=>{
+    const reach=[0,1,2,2,1,0,0,0][f]
+    bit(1,-lift-5-reach,'HHHH kHHk kBHk kHHk .kk.')
+   })
+   return
+  }
+  pair(sign=>{
+   const t=(f+(sign===1?0:4))%8
+   const rise=[0,2,3,1,0,0,0,0][t]
+   const swing=t>0&&t<4
+   if(mon){
+    // The leading shoe crosses the belly outline, the trailing one is in shade.
+    const shoe=t===0||t>5?'kSk. kSSk kkkk':'kMk. kBBk kkkk'
+    bit(1,-rise-3,shoe)
+    return
+   }
+   const x=swing?1:2
+   const end=-rise
+   const shoulder=y-3
+   r(x,shoulder,3,end-shoulder,'k')
+   r(x+1,shoulder,1,end-shoulder-1,'M')
+   r(x+2,shoulder,1,2,'M')
+   bit(x,end-3,swing?'kMk kSk kkk':'kMk kDk kkk')
+  })
+ }
+ function legs(){
+  if(owl){
+   pair(()=>bit(1,-lift-3,'kkk. kaak .kkk'));return
+  }
+  const shoe=mon?'kSk. kBBk kkkk':bun?'kMk. kHHk kkkk':deer?'kSk kDk kkk':'kMk kDk kkk'
+  if(side){
+   const length=mon?1:4
+   for(let j of [-1,1]){
+    const yy=-lift-(move&&j*stride>0&&!bun?1:0)
+    for(let i of mon?[0]:[-1,1]){
+     const x=i*length-2+(mon&&!stride?j:0)+(bun?(lift>=2?j:-i):stride*j*(i||1))
+     r(x,yy-7,3,6,'k');r(x+1,yy-7,1,6,j===1?'M':'D');bit(x,yy-3,shoe)
+    }
+   }
+  }else{
+   pair(k=>{
+    const yy=-lift-(move&&!bun&&stride*k>0?Math.abs(stride):0)
+    r(1,yy-7,3,6,'k');r(2,yy-6,1,4,'S');bit(1,yy-3,shoe)
+   })
+  }
+ }
+ function body(){
+  const bx=side&&!mon&&!owl?-1:0
+  round(bx,y-6,side&&!mon&&!owl?7:5,mon||owl?6:5,'k','M')
+  if(!back){
+   if(side){disk(mon?2:3,y-6,2,3,'B')}
+   else {disk(0,y-6,3,3,'B');r(-2,y-7,4,1,'c')}
+  }
+  if(mon){
+   const arm=(x,ay)=>bit(x,ay,'kkk. kHMk kMMk kMSk kBBk .kk.')
+   if(approaching)pair(sign=>{
+    const t=(f+(sign===1?0:4))%8
+    const ahead=t>=5
+    if(ahead)bit(3,y-9,'kkk. kHMk kMMk kBBk .kk.')
+    else arm(4,y-9+(t===2?1:0))
+   })
+   else if(!side)pair(k=>arm(3,y-9+k*Math.sign(stride)))
+   else arm(-2-stride,y-9)
+  }
+  if(back){
+   if(bun)round(0,y-4,2,2,'D','H')
+   if(fox)bit(-3,y-7,'.kkk... kHHMk.. kHMMMk. .kSMMkk ..kMMck ...kcck ....kk.')
+   if(deer)bit(-3,y-8,'w....w ..HB.. .HBBH. ..BB..')
+  }else if(side&&deer)bit(-6,y-7,'c.c. .c.c')
+  if(!owl){
+   const a=side&&!mon?2:0
+   const scarf=mon?'RrrhhrrrR':fox?'vttTTtttv':bun?'vllLLlllv':'DDSSHHSSD'
+   bit(a-4,y-10,'kkkkkkkkk '+scarf+' .kkkkkkk.')
+   if(mon)bit(side?-7:-5,y-9,'RrR. RhrR RrR. RR..')
+   if(!back)bit(a+(side?1:-1),y-9,'.g. aga .a.')
+  }
+ }
+ function wings(){
+  const beat=move?[-2,-4,-5,-2,1,3,3,0][f]:1
+  function half(){
+   if(move){
+    for(let i=0;i<9;i++){
+     const v=y-8+Math.round(i*beat/5),h=9-Math.floor(i*.66)
+     r(4+i,v,1,h,'k');r(4+i,v+1,1,h-2,i%3===1?'S':'M')
+     r(4+i,v+1,1,1,'H')
+    }
+   }else bit(3,y-9,'kkk. kHMk kMMk kSMk kSMk .kSk ..kk')
+  }
+  if(side){ctx.save();ctx.scale(-1,1);half();ctx.restore()}else pair(half)
+ }
+ tail()
+ if(approaching)hindLegs()
+ else legs()
+ body()
+ if(approaching)foreLegs()
+ if(owl)wings()
+ const hx=side?(mon||owl?2:4):0,hy=y-(mon?17:owl?14:16)
+ ctx.translate(hx,hy)
+ function ears(){
+  const half=()=>{
+   if(mon){
+    round(9,0,4,4,'k','M');round(9,0,3,3,'D','p');r(9,-1,2,1,'P')
+   }else if(fox){
+    bit(3,-11,'.....kk ....kDk ...kDDk ..kMHBk .kMBBBk kHMBpBk kMMMSSk kMMSkk.')
+   }else if(bun){
+    const lean=(move&&lift>1?1:0)+(!move&&f===3?1:0)
+    bit(2+lean,-14,'.kkk. kHHHk kHpHk kHpHk kHpHk kHpHk kHpHk kHMMk kHMMk .kHMk')
+   }else if(deer){
+    bit(2,-13,'.kkk... .kak.kk .kuk.ka .kakkak ..kaak. ..kak.. ..kak.. ..kSk.. ..kSk..')
+    bit(6,-7,'...kkkk .kkHHMk kHBBpSk kHppSk. kSSkk..')
+   }else bit(4,-8,'...kk. ..kHk. .kHMk. kHMMk. kMMMk.')
+  }
+  if(!side)pair(half)
+  else if(!mon){ctx.save();ctx.scale(-1,1);half();ctx.restore();ctx.save();ctx.translate(-4,1);half();ctx.restore()}
+ }
+ ears()
+ const rx=mon?9:owl?9:8
+ round(0,0,rx,7,'k','S')
+ disk(0,-1,rx-1,5,'M')
+ disk(-1,-3,rx-3,2,'H')
+ r(-4,-5,4,1,'H');r(-4,-4,2,1,'B')
+ if(mon){
+  bit(-4,-10,'..kk... ..kHk.k .kkHHMk kHHMMMk kMMMSM. .MMM...')
+  if(!side&&!back){
+   pair(()=>bit(0,-4,'..SSSS.. .SBBBBS. SBBBcBBS BBBBBBBB BBBBBBBB BBBBBBBB BBBBBBBB BBBBBBBS .BBBBBS. ..BBBS..'))
+   disk(0,3,6,3,'B')
+  }
+  if(side){
+   bit(1,-4,'.SSSS.. SBBBBB. BBBccBB BBBBBBB BBBBBBB BBBBBBB BBBBBBB BBBBBBB BBBBBBS .BBBBS.')
+   round(6,3,4,3,'k','B');disk(4,2,3,3,'B')
+   round(-5,1,4,4,'k','M');round(-5,1,3,3,'D','p');bit(-6,0,'PP .P')
+  }
+  if(back)bit(-4,1,'S.H...H.S .S..H..S. ..MSSSM..')
+ }else if(owl){
+  if(!back){
+   if(!side)pair(()=>round(4,1,4,5,'D','B'))
+   else round(4,1,4,5,'D','B')
+   if(!side)bit(-1,-5,'H.H MHM .g.')
+  }else bit(-5,-3,'H...H...H .H.H.H.H. ..M...M.. S...S...S')
+ }else if(!back){
+  if(bun){
+   disk(0,1,7,5,'H')
+   if(!side)pair(()=>bit(6,0,'MMH MHH .MH'))
+  }else if(fox){
+   if(side)bit(0,1,'...BBBBkk ..BBccBBk .BBBBBBk. BBBBBBk.. .BBBBk...')
+   else pair(()=>bit(0,0,'.......MMkk .....MMBBk. ...BBBBBck. BBBcccBBk.. BBBBBBkk... BBBBBk..... BBBkk......'))
+  }else{
+   if(!side)pair(()=>bit(2,-4,'.B.B. ..B..'))
+   else bit(0,-4,'B.B. .B.B')
+   disk(side?5:0,3,3,2,'B')
+  }
+ }
+ if(!back){
+  if(!side)pair(()=>{eye(3,owl?-1:0);if(!owl)r(5,3,2,1,'p')})
+  else {eye(4,owl?-1:0);if(!owl)r(2,3,2,1,'p')}
+  const mx=side?(mon?7:8):0
+  if(mon){if(side)bit(6,2,'.D. ... k.k .k.');else bit(-2,2,'.D.D. ..... k...k .kkk.')}
+  else if(owl)bit(mx-1,2,'ggg .a.')
+  else {bit(mx-1,2,bun?'PPP .P.':'kkk .k.');if(!side)bit(-2,4,'.k.k.')}
+ }
+ if(mon)leaf(side?-5:-1,-12)
+ if(bun)bit(side?-6:3,-7,'.pp. pwwp pgwp .pp.')
+ if(owl)bit(-2,-7,'..g.. .gwg. ..a..')
+ return canvas
+}
+return {draw,ids,names}
+})()
+
+</script><script>function clearing(){
+ const tile=document.createElement('canvas');tile.width=360;tile.height=156
+ const c=tile.getContext('2d')
+ let seed=84322
+ const n=m=>(seed=(Math.imul(seed,1664525)+1013904223)>>>0,Math.floor(seed*m/4294967296))
+ const r=(x,y,w,h,k)=>{c.fillStyle='#'+k;c.fillRect(Math.round(x),Math.round(y),w,h)}
+ function oval(x,y,w,h,k){for(let j=-h;j<=h;j++){const a=Math.round(w*Math.sqrt(1-j*j/(h+.3)**2));r(x-a,y+j,a*2+1,1,k)}}
+ function line(x,y,X,Y,w,k){const d=Math.max(1,Math.abs(X-x),Math.abs(Y-y));for(let i=0;i<=d;i++)r(x+(X-x)*i/d,y+(Y-y)*i/d,w,1,k)}
+ function bush(x,y,w,h,dark){
+  const palette=dark?['102e39','124439','17604c','23845b','6fac46']:['1b4b43','23724b','449745','89bc49','cbdf60']
+  for(let t=0;t<4;t++)for(let j=0;j<20;j++){
+   const a=n(w*2)-w,b=n(7)-t*h/4+a*a/w/w*h*.45
+   oval(x+a,y+b,3+n(6),2+n(4),palette[t])
+   if(t>1)r(x+a-2,y+b-2,2+n(3),1,palette[t+1])
+  }
+ }
+ r(0,0,360,156,'95c991')
+ for(let i=0;i<64;i++)oval(n(360),n(49),12+n(20),11+n(12),['bdd777','82c378','ffe67c','a8d679'][n(4)])
+ for(let x=0;x<360;x+=13+n(20)){
+  r(x,0,4+n(9),71,'5b9977');line(x,40,x-16,7,3,'5b9977')
+ }
+ for(let x=0;x<390;x+=21)bush(x,62+n(7),21,17,false)
+ for(let [x,w,y] of [[67,14,78],[280,12,76],[4,30,93],[322,28,91]]){
+  line(x+w/2,28,x-39,0,11,'49333b');line(x+3,42,x+41,3,9,'654234')
+  r(x,0,w,y,'382937');r(x+3,0,w-6,y,'734336');r(x+4,0,w/3,y-4,'a0613a')
+  for(let i=0;i<24;i++)r(x+2+n(w-6),n(y-25),2,n(24),['59363b','96542f','513437','b67343'][n(4)])
+  for(let i of [-1,1])line(x+3,y-21,x+3+i*19,y,9,'47323a')
+ }
+ for(let x=-3;x<390;x+=29)bush(x,8+n(14),30,22,true)
+ for(let i=0;i<6;i++){
+  let x=[44,96,117,222,265,312][i],y=23+n(17)
+  r(x,0,1,y,'326441')
+  for(let h=6;h<y;h+=5)oval(x+(h%2?-2:2),h,2,2,'73ac41')
+  oval(x,y,2,3,'f6b53b');r(x-1,y-2,2,3,'fffcc2')
+ }
+ r(0,75,360,83,'78af46')
+ for(let i=0;i<460;i++)oval(n(360),74+n(84),5+n(10),1+n(3),['6aa24c','a9ca52','90c54b','4e9048'][n(4)])
+ for(let i=0;i<220;i++)oval(30+n(308),93+n(34),4+n(15),2+n(4),['e9bd73','dfae69','f4d489','eac67d'][n(4)])
+ for(let i=0;i<570;i++)r(n(360),76+n(80),1+n(4),1,['fff8ac77','67863766','fff8ac88'][n(3)])
+ for(let x=0;x<375;x+=27)bush(x,75+n(9),19,14,n(2))
+ for(let i=0;i<11;i++){
+  let x=n(340)
+  for(let y=0;y<99;y++)r(x-y*.55,y,3+n(2),1,'fffaa721')
+ }
+ function mushroom(x,y,size){
+  oval(x,y,size+2,2,'20394377')
+  r(x-2,y-size,5,size,'8c4c38');r(x-1,y-size,3,size,'ffe5a3')
+  oval(x,y-size,size,Math.ceil(size*.6),'84353b');oval(x,y-size-2,size-1,Math.floor(size*.62),'e84e38')
+  r(x-2,y-size-4,3,2,'fff2b8');r(x+2,y-size-2,2,2,'fff2b8')
+ }
+ for(let [x,y,w] of [[40,92,6],[53,96,4],[314,92,7],[298,91,4],[26,129,9],[41,133,5],[323,135,8]])mushroom(x,y,w)
+ for(let x=-6;x<390;x+=29)bush(x,162+n(6),23,17,true)
+ for(let x of [0,355])for(let y=90;y<=161;y+=18)bush(x,y,13,20,true)
+ for(let j=0;j<60;j++){
+  const x=n(360),y=n(2)?76+n(11):137+n(17)
+  r(x,y,1,4,'296340');r(x-1,y-1,3,3,['ffe8be','ffa798','faef94'][n(3)]);r(x,y,1,1,'ed972d')
+ }
+ return tile
+}
+</script><script>const {draw,ids,names}=ForestFriends
+const $=id=>document.getElementById(id)
+const canvas=$('grove'), c=canvas.getContext('2d'), bg=clearing()
+const order=[3,2,0,1,4], directions=['หน้า','ซ้าย','ขวา','หลัง']
+const cache=new Map(), keys=new Set()
+let group=true,pick=0,dir=0,move=false,paused=false,clock=0,x=180,y=120,target=null
+function sprite(i,d,f,m){
+ const key=[i,d,f,m].join()
+ if(!cache.has(key))cache.set(key,draw(i,d,f,m))
+ return cache.get(key)
+}
+function sheet(i,m){
+ const a=document.createElement('canvas');a.width=384;a.height=256
+ for(let d=0;d<4;d++)for(let f=0;f<8;f++)a.getContext('2d').drawImage(sprite(i,d,f,m),48*f,64*d)
+ return a
+}
+function pressed(el,state){el.setAttribute('aria-pressed',String(state))}
+function sync(){
+ pressed($('all'),group);pressed($('idle'),!move);pressed($('move'),move)
+ $('pause').textContent=paused?'เล่นต่อ':'หยุดภาพ'
+ $('move').textContent=group?'เคลื่อนที่':pick===4?'บิน':pick===2?'กระโดด':'เดิน'
+ Array.from($('dirs').children).forEach((el,i)=>pressed(el,dir===i))
+ Array.from($('picker').children).forEach((el,i)=>pressed(el,!group&&i===pick))
+ $('detail').textContent='ดาวน์โหลด '+names[pick]+' · '+directions[dir]+' · '+(move?['เดิน','เดิน','กระโดด','เดิน','บิน'][pick]:'พัก')
+}
+function reset(){target=null;keys.clear();paused=false}
+function select(i){
+ reset();group=false;pick=i;x=180;y=120;sync()
+}
+names.forEach((name,i)=>{
+ const b=document.createElement('button'),a=document.createElement('canvas')
+ a.width=40;a.height=40;a.getContext('2d').drawImage(sprite(i,0,0,false),-4,-19)
+ b.append(a,name);b.onclick=()=>select(i);$('picker').append(b)
+})
+directions.forEach((label,i)=>{
+ const b=document.createElement('button');b.textContent=label;b.onclick=()=>{reset();dir=i;sync()};$('dirs').append(b)
+})
+$('all').onclick=()=>{reset();group=true;sync()}
+$('idle').onclick=()=>{reset();move=false;sync()}
+$('move').onclick=()=>{reset();move=true;sync()}
+$('pause').onclick=()=>{paused=!paused;sync()}
+const bind={w:3,a:1,d:2,s:0,arrowup:3,arrowleft:1,arrowright:2,arrowdown:0}
+onkeydown=e=>{
+ const k=e.key.toLowerCase()
+ if(!Object.hasOwn(bind,k)||e.ctrlKey||e.altKey||e.metaKey)return
+ e.preventDefault()
+ if(group)select(pick)
+ target=null;paused=false;keys.add(k);dir=bind[k];move=true;sync()
+}
+onkeyup=e=>{if(keys.delete(e.key.toLowerCase())&&!keys.size){move=false;sync()}}
+onblur=()=>{if(keys.size){keys.clear();move=false;sync()}}
+const clamp=(v,a,b)=>Math.max(a,Math.min(v,b))
+canvas.onpointerdown=e=>{
+ const box=canvas.getBoundingClientRect(),px=(e.clientX-box.left)*360/box.width,py=(e.clientY-box.top)*156/box.height
+ if(group&&py>=50&&py<=121){select(order[clamp(Math.round((px-50)/65),0,4)]);return}
+ if(group)select(pick)
+ reset();target=[clamp(px,54,306),clamp(py,107,144)];move=true;sync()
+}
+function step(dt){
+ if(!keys.size&&!target)return
+ let dx=0,dy=0
+ if(target){dx=target[0]-x;dy=target[1]-y}
+ else keys.forEach(k=>{dx+=[0,-1,1,0][bind[k]];dy+=[1,0,0,-1][bind[k]]})
+ const dist=Math.hypot(dx,dy),amount=dt*.075
+ if(target&&dist<=amount){[x,y]=target;target=null;move=false;sync();return}
+ if(!dist)return
+ const d=Math.abs(dx)>Math.abs(dy)?dx>0?2:1:dy>0?0:3
+ if(d!==dir){dir=d;sync()}
+ x=clamp(x+amount*dx/dist,54,306);y=clamp(y+amount*dy/dist,107,144)
+}
+function frame(i){return Math.floor(clock/(move?105:215)+(group?i*1.4:0))%8}
+function paint(i,px,py,s){
+ const w=s*(i===4&&move?5:8)
+ c.fillStyle='#451d354a'
+ for(let j=-s;j<=s;j++){const a=Math.round(w*Math.sqrt(1-(j/(s+.2))**2));c.fillRect(px-a,py+j,2*a,1)}
+ c.drawImage(sprite(i,dir,frame(i),move),px-24*s,py-57*s,48*s,64*s)
+}
+let prev=performance.now()
+function render(t){
+ const dt=Math.min(60,t-prev);prev=t
+ if(!paused){clock+=dt;step(dt)}
+ c.imageSmoothingEnabled=false;c.drawImage(bg,0,0)
+ for(let i=0;i<32;i++){
+  c.fillStyle=i%3?'#ffffa4':'#fffdda88'
+  c.fillRect(Math.round(i*97%357+4*Math.sin(clock/910+i)),Math.round(15+((i*19+clock*.007)%70)),i%2+1,1)
+ }
+ if(group)order.forEach((i,n)=>paint(i,50+65*n,110+(2-Math.abs(n-2))*7,2))
+ else paint(pick,Math.round(x),Math.round(y),3)
+ requestAnimationFrame(render)
+}
+function action(i,m){return m?['walk','walk','hop','walk','fly'][i]:'idle'}
+function save(a,suffix){
+ const link=document.createElement('a');link.download=ids[pick]+'-'+suffix+'.png';link.href=a.toDataURL();link.click()
+}
+$('save').onclick=()=>save(sheet(pick,move),action(pick,move))
+$('png').onclick=()=>save(sprite(pick,dir,frame(pick),move),action(pick,move)+'-'+['front','left','right','back'][dir])
+sync();requestAnimationFrame(render)
+</script></body></html>

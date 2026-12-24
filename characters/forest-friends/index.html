@@ -1,0 +1,29 @@
+<!doctype html><html lang="th"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forest Friends · Pixel School</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0e2425;color:#ffefd0;font:16px/1.45 system-ui,"Leelawadee UI",sans-serif}
+main{max-width:1120px;margin:0 auto;padding:26px 20px}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+small{font:bold 12px monospace;color:#a3df9b;letter-spacing:2px}
+h1{margin:3px 0 0;font:700 clamp(32px,4vw,48px)/1.15 Georgia}
+button,a{font:inherit;font-weight:600;color:inherit;border:1px solid #406157;border-radius:10px;background:#173633;padding:9px 16px;cursor:pointer;text-decoration:none}
+button:hover,a:hover,button:focus-visible,a:focus-visible{border-color:#ffe19a}
+button[aria-pressed=true],#save{background:#ffd884;color:#24281c;border-color:#ffe8ad}
+canvas{display:block;image-rendering:pixelated}
+#grove{width:100%;margin:20px 0 13px;border-radius:14px;box-shadow:0 4px #061719;touch-action:none;cursor:crosshair}
+#picker{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:20px 0}
+#picker button{display:grid;justify-items:center;gap:6px;padding:8px 0 12px;font-size:16px;min-width:0}
+#picker button[aria-pressed=true]{background:#2a5240;color:#ffe399;box-shadow:inset 0 0 0 1px #ffe399}
+#picker canvas{width:min(108px,100%)}
+p{font-size:14px;color:#bbd4bf}#detail{font-size:15px;color:#b6e3ba}
+#dirs button{min-width:44px;padding:8px 12px}
+@media(max-width:700px){main{padding:15px 10px}.row{gap:5px}#picker{gap:5px;margin:13px 0}#picker button{font-size:13px}button,a{padding:8px 10px;font-size:14px}small{letter-spacing:1px}#grove{margin-top:12px}#detail{font-size:13px}}
+</style></head>
+<body><main><header><div><small>PIXEL SCHOOL / ENCHANTED FOREST</small><h1>Forest Friends</h1></div>
+<div class="row"><button id="all">ดูครบ 5 ตัว</button><button id="idle">พัก</button><button id="move">เดิน</button><button id="pause">หยุดภาพ</button></div></header>
+<canvas id="grove" width="360" height="156" aria-label="ลานป่า แตะเพื่อเคลื่อนที่"></canvas>
+<nav><div class="row" id="dirs"></div><span id="detail"></span><div class="row"><button id="png">PNG พื้นใส</button><button id="save">Sprite sheet ↓</button></div></nav>
+<div id="picker"></div><p>เลือกสัตว์เพื่อดูตัวใหญ่ขึ้น แล้วแตะพื้นหรือกด WASD / ลูกศรเพื่อขยับ กดดูครบ 5 ตัวเพื่อเทียบขนาดกัน</p>
+</main><script src="animals.js"></script><script src="forest.js"></script><script src="demo.js"></script></body></html>

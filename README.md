@@ -35,6 +35,14 @@
 
 รุ่นนี้เป็นเดโมตัวละครแยกจากเว็บหลักและแมพ Rosecourt
 
+## Forest Friends · สัตว์ใน Enchanted Forest
+
+ลิง จิ้งจอก กวาง กระต่าย และนกฮูก มีท่าพักและเคลื่อนที่ครบ 4 ทิศ เฟรมละ 48 × 64 พิกเซล
+
+[ดาวน์โหลดเดโมออฟไลน์](https://github.com/Propose34/pixelschool-but-can-change-char/raw/refs/heads/main/characters/forest-friends/Forest-Friends.html) · [PNG และ Sprite sheets](characters/forest-friends/assets) · [วิธีใช้กับแมพ](characters/forest-friends/README.md)
+
+![ท่าเดินและกระโดดมุมหน้า](characters/forest-friends/Front-Walk.gif)
+
 ## งานก่อนหน้า
 
 [หน้าเลือกรุ่น](characters/index.html) รวมทางเข้า Chibi Realms กับรุ่นก่อนหน้า
