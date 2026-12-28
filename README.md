@@ -43,6 +43,14 @@
 
 ![ท่าเดินและกระโดดมุมหน้า](characters/forest-friends/Front-Walk.gif)
 
+## Pond Friends · สัตว์น้ำใน Enchanted Forest
+
+ปลาคาร์ป พญานาค และปลากัด ว่ายน้ำได้ 4 ทิศและกระโดดพ้นน้ำได้ทั้งซ้ายและขวา มีไฟล์น้ำกระเซ็นแยกให้ใช้กับแมพ
+
+[ดาวน์โหลดเดโมออฟไลน์](https://github.com/Propose34/pixelschool-but-can-change-char/raw/refs/heads/main/characters/pond-friends/Pond-Friends.html) · [PNG และ Sprite sheets](characters/pond-friends/assets) · [วิธีใช้กับแมพ](characters/pond-friends/README.md)
+
+![ท่าว่ายน้ำของสัตว์ทั้งสามตัว](characters/pond-friends/Pond-swim.gif)
+
 ## งานก่อนหน้า
 
 [หน้าเลือกรุ่น](characters/index.html) รวมทางเข้า Chibi Realms กับรุ่นก่อนหน้า

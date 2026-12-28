@@ -1,0 +1,27 @@
+<!doctype html><html lang="th"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pond Friends · Pixel School</title>
+<style>
+*{box-sizing:border-box}body{background:#091e29;color:#fff2d7;font:16px/1.4 system-ui,"Leelawadee UI",sans-serif;margin:0}main{width:min(100%,1056px);padding:24px;margin:auto}
+small{font:bold 12px monospace;letter-spacing:2px;color:#89e0c8}h1{font:700 clamp(34px,5vw,48px)/1 Georgia;margin:5px 0 0}
+header,nav,.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}nav,header{justify-content:space-between}
+button{background:#112f40;color:#e3f6ee;border:1px solid #305064;font:inherit;font-weight:600;cursor:pointer;border-radius:10px;padding:9px 15px}
+button:hover,button:focus-visible{border-color:#ffe7a5}button[aria-pressed=true]{background:#8ae3ca;color:#062933;border-color:#bef7cb}
+canvas{display:block;image-rendering:pixelated}#pond{margin:18px auto 10px;width:100%;box-shadow:0 4px #04121e;border-radius:16px}
+input{accent-color:#89e0c8;cursor:pointer}#time{flex:1;min-width:100px}output{font:bold 15px monospace;min-width:60px}
+#cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}#cast button{padding:5px 0 12px}
+#cast button[aria-pressed=true]{background:#183f4a;color:#ffdd98;border-color:#ffdd98}
+#cast canvas{margin:auto;width:min(144px,100%)}p{font-size:14px;color:#afd3d7;margin:10px 0}
+#save{background:#ffda89;color:#302209}label{cursor:pointer}
+@media(max-width:650px){main{padding:18px 10px}button{font-size:14px;padding:8px 10px}#cast{gap:6px}#cast button{padding:4px 0 8px}header,nav{gap:12px}#pond{border-radius:8px}small{letter-spacing:1px}#cast canvas{width:95%}.row{gap:5px}label{font-size:14px}}
+</style></head>
+<body><main>
+<header><div><small>PIXEL SCHOOL / ENCHANTED FOREST</small><h1>Pond Friends</h1></div>
+<div class="row"><button id="swim">ว่ายน้ำ</button><button id="jump">กระโดดพ้นน้ำ</button><button id="all">ดูครบ 3 ตัว</button></div></header>
+<canvas id="pond" width="336" height="124" aria-label="บัวในสระและสัตว์น้ำ"></canvas>
+<div class="row"><button id="play">หยุด</button><input type="range" id="time" min="0" max="11" value="0" aria-label="เลือกเฟรม"><output id="frame"></output><button id="next" aria-label="เลื่อนไปหนึ่งเฟรม">+1 เฟรม</button></div>
+<div id="cast"></div>
+<nav><div class="row" id="dirs"></div><label id="effect" hidden><input id="fx" type="checkbox" checked> น้ำกระเซ็น</label>
+<div class="row"><button id="png">PNG เฟรมนี้</button><button id="save">Sprite sheet ↓</button></div></nav>
+<p id="detail"></p><p>เลือกตัวแล้วแตะผิวน้ำเพื่อว่ายไปยังจุดนั้น หรือเลือกกระโดดพ้นน้ำเพื่อดูท่าแยก</p>
+</main><script src="pond.js"></script><script src="scene.js"></script><script src="demo.js"></script></body></html>
