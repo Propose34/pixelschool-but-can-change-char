@@ -1,0 +1,25 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merchant Caravan · Pixel School</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102625;color:#fff0ce;font:16px/1.45 system-ui,"Leelawadee UI",sans-serif}main{max-width:1104px;margin:auto;padding:24px}
+small{font:700 12px monospace;letter-spacing:2px;color:#9ad9ac}h1{font:700 clamp(29px,4vw,46px)/1.18 Georgia;margin:4px 0 0}
+header,nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:9px}header,nav{justify-content:space-between}
+button,select{background:#193936;color:#fff3d9;font:inherit;font-weight:600;border:1px solid #466357;border-radius:9px;cursor:pointer;padding:8px 14px}
+button:hover,select:hover{border-color:#ffda8d}button[aria-pressed=true],#sheet{background:#ffda8d;color:#312233;border-color:#fff3b8}
+canvas{image-rendering:pixelated;display:block}#stage{width:100%;border-radius:14px;margin:18px 0 12px;box-shadow:0 4px #051b1c}
+#clock{flex:1;min-width:60px;accent-color:#ffda8d}output{font:600 14px monospace}nav{margin-top:14px}
+p{color:#b2d3c6;font-size:14px}#controls{margin-top:12px}.frame{position:relative}#talk{position:absolute;bottom:35%;left:59%;transform:translateX(-50%);padding:5px 10px;background:#fff6da;color:#3a2531;font-weight:bold;font-size:clamp(11px,1.7vw,17px);border:2px solid #392239;border-radius:9px;white-space:nowrap}#talk:after{content:"";position:absolute;bottom:-6px;left:47%;width:8px;height:8px;background:inherit;transform:rotate(45deg);border-right:2px solid #392239;border-bottom:2px solid #392239}#controls button[aria-pressed=true]{color:#102625;background:#9ad9ac;border-color:#c3f6d4}
+[hidden]{display:none}
+@media(max-width:660px){main{padding:14px 10px}button,select{padding:8px 10px;font-size:14px}.row{gap:6px}header,nav{gap:12px}#stage{margin-top:12px;border-radius:9px}small{letter-spacing:1px}p{font-size:13px}}
+</style></head>
+<body><main>
+<header><div><small>PIXEL SCHOOL / ENCHANTED FOREST</small><h1>Merchant Caravan</h1></div>
+<div class="row"><button id="park">จอดขายของ</button><button id="travel">เดินทาง</button><button id="npc">Merchant</button></div></header>
+<div class="frame"><canvas id="stage" width="352" height="168" aria-label="รถม้าและพ่อค้าในป่า"></canvas><span id="talk" hidden>แวะดูของก่อนได้นะ!</span></div>
+<div class="row"><button id="play">หยุด</button><input type="range" id="clock" aria-label="เฟรม" min="0" max="7" value="0"><output id="counter"></output><button id="next">+1 เฟรม</button></div>
+<div id="controls"><div id="coach" class="row"><button id="forest">รถม้าป่าดอกไม้</button><button id="royal">รถม้าราชสำนัก</button>
+<select id="layer" aria-label="เลือกเลเยอร์"><option value="all">ทั้งคัน</option><option value="horse">ม้า</option><option value="wagon">ตัวรถ</option><option value="tack">สายบังเหียน</option><option value="driver">คนขับ</option></select><button id="chat">คุยกับพ่อค้า · E</button></div>
+<div id="actions" class="row" hidden><button id="idle">ยืนพัก</button><button id="walk">เดิน</button><button id="greet">ทักทาย</button><button id="drive">นั่งขับ</button></div></div>
+<nav><div class="row" id="directions"></div><div class="row"><button id="png">PNG พื้นใส</button><button id="sheet">Sprite sheet ↓</button></div></nav>
+<p id="hint"></p>
+</main><script src="caravan.js"></script><script src="scene.js"></script><script src="demo.js"></script></body></html>

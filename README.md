@@ -51,6 +51,14 @@
 
 ![ท่าว่ายน้ำของสัตว์ทั้งสามตัว](characters/pond-friends/Pond-swim.gif)
 
+## Merchant Caravan · รถม้าและพ่อค้าเอลฟ์
+
+รถม้าแบบป่าดอกไม้กับแบบราชสำนัก เลือกจอดขายของหรือออกเดินทางได้ทั้ง 4 ทิศ มีไฟล์ม้า ตัวรถ คนขับ และสายบังเหียนแยกให้ประกอบในแมพ
+
+[ดาวน์โหลดเดโมออฟไลน์](https://github.com/Propose34/pixelschool-but-can-change-char/raw/refs/heads/main/characters/merchant-caravan/Merchant-Caravan.html) · [ไฟล์พ่อค้า](characters/merchant-caravan/assets/merchant) · [วิธีซ้อนเลเยอร์](characters/merchant-caravan/README.md)
+
+![พ่อค้ากับรถม้าป่าดอกไม้](characters/merchant-caravan/Forest-Market.gif)
+
 ## งานก่อนหน้า
 
 [หน้าเลือกรุ่น](characters/index.html) รวมทางเข้า Chibi Realms กับรุ่นก่อนหน้า
