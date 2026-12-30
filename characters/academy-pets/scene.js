@@ -1,7 +1,7 @@
 const looks=[
  {hair:0,tint:0,outfit:0,top:7,bottom:8,hat:1},
  {hair:7,tint:1,outfit:1,top:9,bottom:10,hat:-1,wing:3,wingHue:1,glow:2,motion:'float'},
- {hair:8,tint:1,outfit:1,top:6,bottom:9,hat:0,race:1}
+ {hair:8,tint:1,outfit:1,top:6,bottom:9,hat:-1,race:1}
 ]
 const field={left:18,right:198,top:84,bottom:146}
 const academy=[0,2,1]

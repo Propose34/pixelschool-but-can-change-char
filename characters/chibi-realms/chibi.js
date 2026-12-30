@@ -59,7 +59,7 @@ const outfits=[
 // Space shares the same 48 x 64 anchor, moving cycle and face layers.
 // Half-rows describe the torso from its centre. Boots and cuffs move with the rig.
 const spaceOutfits=[
- {id:'pilot',name:'นักบินอวกาศ',note:'ชุดเดิม · หมวกใสและชุดแรงดันสีขาว'},
+ {id:'pilot',name:'นักบินอวกาศ',note:'ชุดเดิม · ชุดแรงดันสีขาว'},
  {id:'cadet',name:'นักเรียนดาวเหนือ',note:'ชุดนักเรียน · แจ็กเก็ตกรมท่าและหูฟังปีกดาว',
   colors:'202340 304a84 527cce f7fbff fbb24e ffe891',
   front:['ppVb','gWVMb','gVWMb','WVVMb','gVVVb','GGVVb','bVVMb','bVVVb'],
@@ -72,7 +72,7 @@ const spaceOutfits=[
   back:['ppVb','MMVMb','VMVWb','WVWVb','VVVVb','MVMVMb','VMVMVMb','WWWWWWb'],
   side:['.bppVb','bVMWgb','bWMWWb','bWMWMb','bVVVVb','bMVMVb','bVMVMVb','bWWWWWWb'],
   arm:['WMVb','WWb','Wgb','VVb','spb'],boot:['.bVVb.','.bWWb.','.bVMb.','bbbbbb']},
- {id:'rover',name:'ช่างสำรวจดวงจันทร์',note:'ชมรมวิศวกรรม · ชุดเอี๊ยมสีส้มและหมวกไฟฉาย',
+ {id:'rover',name:'ช่างสำรวจดวงจันทร์',note:'ชมรมวิศวกรรม · ชุดเอี๊ยมสีส้ม',
   colors:'302638 a34131 f58332 fff1ca 587395 ffd45b',shell:true,
   front:['VVVb','WgMMb','WMgMb','gggMb','CCgMb','bbbbb','bMVMb','bMVMb'],
   back:['VVVb','WgMMb','WMgMb','gggMb','CCgMb','bbbbb','bMVMb','bMVMb'],
@@ -301,8 +301,11 @@ for(const [theme,list] of labels.entries()){
 function parts(theme,o){
  const valid=(n,count,min=0)=>Number.isInteger(n)&&n>=min&&n<count
  const preset=valid(o.outfit,6)?o.outfit:0
- return Object.fromEntries(['top','bottom','hat'].map(key=>[key,
+ const worn=Object.fromEntries(['top','bottom','hat'].map(key=>[key,
   valid(o[key],labels[theme][key].length,key==='hat'?-1:0)?o[key]:preset]))
+ // A saved EVA helmet stays in the loadout, but only renders outside the station.
+ if(theme===1 && !o.outsideStation && (worn.hat===0 || spaceOutfits[worn.hat]?.shell))worn.hat=-1
+ return worn
 }
 // Wardrobe extensions. All coordinates below use the existing 48 x 64 rig.
 const wingStyles=['ปีกใบแก้ว','ผีเสื้อราชา','แมลงปอ','เหยี่ยวราตรี','ผลึกน้ำแข็ง','มังกรเงา']
@@ -311,7 +314,7 @@ const wingColors=['มิ้นต์','ฟ้าคราม','ม่วง','�
 const crew=[
  {name:'มนุษย์',bio:'นักเรียนจากโลก ใช้สีผิวและหน้าตาเดิม',tones:skin},
  {name:'นีรี',bio:'ชาวดาวมหาสมุทร มีครีบข้างแก้มและจุดสะท้อนแสงใต้ตา',tones:['6ee5e2 2876a1','a2f2db 319785','68c4ff 37579a','84a4ea 524991','4289b8 24416c']},
- {name:'เวสปา',bio:'ชาวดาวทะเลทราย มีหนวดรับแรงสั่นและตาคู่โต เมื่อสวมหมวกหนวดจะพับเก็บ',tones:['b9ea70 599345','ffcc6a c4753f','ff9978 c75555','d6a7fc 915bc2','77c68b 25625c']},
+ {name:'เวสปา',bio:'ชาวดาวทะเลทราย มีหนวดรับแรงสั่นและตาคู่โต',tones:['b9ea70 599345','ffcc6a c4753f','ff9978 c75555','d6a7fc 915bc2','77c68b 25625c']},
  {name:'ยูนิต 07',bio:'หุ่นยนต์นักเรียนสื่อสารด้วยสีหน้าบนจอ LED เปลี่ยนสีเปลือกนอกได้',tones:['c7e1ed 5b7798','ffbd5e bb5b25','fb8778 94294d','77e0c7 247584','8792b1 41425f']}
 ]
 function blend(hex,to,t){

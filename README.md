@@ -13,7 +13,7 @@
 | ธีม | การเคลื่อนไหวและตัวเลือก |
 | --- | --- |
 | Magic | เดิน 4 ทิศ เปลี่ยนหรือถอดหมวกได้ |
-| Space | เดินหรือลอยตัว เลือกมนุษย์ นีรี เวสปา หรือหุ่นยนต์ยูนิต 07 |
+| Space | ในสถานีไม่สวมหมวกครอบหัว เดินหรือลอยตัว เลือกมนุษย์ นีรี เวสปา หรือหุ่นยนต์ยูนิต 07 |
 | Enchanted Forest | บิน 4 ทิศ เลือกปีก 6 ทรง เปลี่ยนสีและปรับแสงได้ |
 
 แต่ละธีมมีชุดเซ็ตเดิม 6 เซ็ต เสื้อใหม่ 6 ตัว และกางเกงหรือกระโปรงใหม่ 8 แบบ เลือกเซ็ตแล้วเปลี่ยนเฉพาะชิ้นได้ ตัวละครมีผม 18 ทรง สีผม 6 สี สีผิวหรือสีเปลือก 5 โทน และสีหน้า 6 แบบ
@@ -28,12 +28,18 @@
 
 ## ไฟล์สำหรับทีม
 
-- [PNG แยกตัว](characters/chibi-realms/png) แบ่งตามธีม มีภาพปีกแยกและลูกเรือแบบสวมหมวก
+- [PNG แยกตัว](characters/chibi-realms/png) แบ่งตามธีม มีภาพปีกแยกและลูกเรือในสถานี
 - [Sprite sheets](characters/chibi-realms/sprites) แต่ละเฟรมขนาด 48 × 64 พิกเซล
 - [ภาพรวมเสื้อผ้าทั้งสามธีม](characters/chibi-realms/previews/collection.png)
 - [วิธีใช้ตัวละครในเกมและแก้โค้ด](characters/chibi-realms/README.md)
 
 รุ่นนี้เป็นเดโมตัวละครแยกจากเว็บหลักและแมพ Rosecourt
+
+## Space Academy · ในสถานี
+
+ชุดทั้ง 6 เซ็ตแสดงทรงผมและใบหน้าในสถานี หูฟัง 2 แบบถอดได้ ถ้าต้องการใช้หมวกครอบหัวนอกสถานี ให้ตั้งค่า `outsideStation: true` ใน `look`
+
+[ดาวน์โหลดเดโมเดินในสถานี](https://github.com/Propose34/pixelschool-but-can-change-char/raw/refs/heads/main/maps/space-academy/Space-Academy.html) · [ดูชุดทั้ง 6 เซ็ต](characters/chibi-realms/previews/Station.png) · [สไปรต์ Space](characters/chibi-realms/sprites/space)
 
 ## Academy Pets V2 · สัตว์เลี้ยง
 

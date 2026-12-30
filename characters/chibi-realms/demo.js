@@ -81,7 +81,7 @@ function choose(i){
  chosen=i;tab=favorites[i];touring=false;keys.clear()
  target=null;offset=alt=0;sync()
 }
-const previousHats=[1,0,1]
+const previousHats=[1,1,1]
 function equip(key,index){
  const look=looks[chosen]
  if(key==='outfit'){
@@ -112,7 +112,7 @@ $('revert').onclick=()=>{
 function dress(){
  const look=looks[chosen],sets=wardrobes[chosen],labels=Realms.labels[chosen]
  const {top,bottom,hat}=Realms.parts(chosen,look)
- const preset=top===bottom&&top===hat?top:-1
+ const preset=top===bottom&&top<6&&Realms.parts(chosen,{outfit:top}).hat===hat?top:-1
  const current=tab==='outfit'?preset:{top,bottom,hat,wing:look.wing,race:look.race}[tab]
  // Set pieces can remain worn, but never appear in the standalone rack.
  const separate=tab==='top'||tab==='bottom'
@@ -123,16 +123,19 @@ function dress(){
  $('revert').title='คืนชิ้นจากเซ็ต'+sets[look.outfit].name
  const key=chosen+':'+tab
  const note=preset>=0?'เซ็ต'+sets[preset].name:'จับคู่เอง'
- const detail=[labels.top[top],labels.bottom[bottom],labels.hat[hat]||'ไม่สวมหมวก'].join('  ·  ')
+ const detail=[labels.top[top],labels.bottom[bottom],labels.hat[hat]||(chosen===1?'ในสถานี':'ไม่สวมหมวก')].join('  ·  ')
  if(rackKey!==key){
   rackKey=key
   $('closet').dataset.theme=chosen
   $('closet').dataset.slot=tab
   $('closet').querySelector('h2').textContent=['เวทมนตร์','อวกาศ','ป่าเอลฟ์'][chosen]
-  $('outfits').setAttribute('aria-label','เลือก'+tabs[tab])
+  const headLabel=chosen===1?'หูฟัง':'หมวก'
+  $('tabs').querySelector('[data-slot="hat"]').textContent=headLabel
+  $('outfits').setAttribute('aria-label','เลือก'+(tab==='hat'?headLabel:tabs[tab]))
   $('outfits').replaceChildren()
   names.forEach((name,position)=>{
    const i=first+position
+   if(tab==='hat'&&chosen===1&&Realms.parts(1,{hat:i}).hat<0)return
    const b=document.createElement('button')
    b.dataset.item=i
    b.title=tab==='outfit'?sets[i].note:name
@@ -142,7 +145,7 @@ function dress(){
   })
  }
  $('tabs').querySelectorAll('button').forEach(btn=>{btn.hidden=btn.dataset.slot==='race'&&chosen!==1||btn.dataset.slot==='wing'&&chosen!==2;press(btn,btn.dataset.slot===tab)})
- $('hatToggle').textContent=hat<0?'ใส่หมวกคืน':'ถอดหมวก'
+ $('hatToggle').textContent=chosen===1?(hat<0?'ใส่หูฟัง':'ถอดหูฟัง'):(hat<0?'ใส่หมวกคืน':'ถอดหมวก')
  $('note').textContent=tab==='race'?Realms.crew[look.race].bio:tab==='wing'?'ใช้ WASD หรือแตะฉากเพื่อบินเอง กด “บิน 4 ทิศ” เพื่อดูตัวอย่างอีกครั้ง':note+'   /   '+detail
  $('wingTools').hidden=tab!=='wing'
  $('wingColors').querySelectorAll('button').forEach((btn,i)=>press(btn,i===look.wingHue))
@@ -213,7 +216,7 @@ function sync(){
  $('pause').textContent=paused?'▶ เล่น':'Ⅱ หยุด'
  $('save').textContent='↓ Sprite sheet'
 }
-$('reset').onclick=()=>{touring=false;looks[chosen]={...defaults[chosen],skin:0,face:0};previousHats[chosen]=[1,0,1][chosen];offset=alt=t=dir=0;cache.clear();target=null;sync()}
+$('reset').onclick=()=>{touring=false;looks[chosen]={...defaults[chosen],skin:0,face:0};previousHats[chosen]=[1,1,1][chosen];offset=alt=t=dir=0;cache.clear();target=null;sync()}
 $('idle').onclick=()=>{touring=false;ground=true;moving=paused=false;target=null;offset=alt=t=0;sync()}
 function playMotion(onFloor){
  ground=onFloor;moving=true;paused=false;target=null;offset=alt=t=0;sync()
@@ -277,7 +280,7 @@ function sheet(i,go){
 $('save').onclick=()=>{
  const a=document.createElement('a')
  const look=looks[chosen],{top,bottom,hat}=Realms.parts(chosen,look)
- const id=top===bottom&&top===hat?wardrobes[chosen][top].id:
+ const id=top===bottom&&top<6&&Realms.parts(chosen,{outfit:top}).hat===hat?wardrobes[chosen][top].id:
   'top'+top+'-bottom'+bottom+'-hat'+(hat<0?'off':hat)
  a.download=names[chosen]+'-'+id+'-'+variant()+'-'+(moving?(inFlight(chosen)?(chosen===2?'fly':'bound'):'walk'):'idle')+'.png'
  a.href=sheet(chosen,moving).toDataURL()
