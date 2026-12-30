@@ -35,6 +35,14 @@
 
 รุ่นนี้เป็นเดโมตัวละครแยกจากเว็บหลักและแมพ Rosecourt
 
+## Academy Pets V2 · สัตว์เลี้ยง
+
+เลือกสัตว์เลี้ยงได้ 17 ตัว แบ่งเป็น Magic 5 ตัว, Enchanted Forest 6 ตัว และ Space 6 ตัว ใช้ WASD หรือแตะพื้นให้ตัวละครเดิน แล้วดูสัตว์เลี้ยงเดิน บิน หรือลอยตาม
+
+[ดาวน์โหลดเดโมออฟไลน์](https://github.com/Propose34/pixelschool-but-can-change-char/raw/refs/heads/main/characters/academy-pets/Academy-Pets.html) · [ดูครบ 17 ตัว](characters/academy-pets/Collection.png) · [PNG และ Sprite sheets](characters/academy-pets/assets) · [วิธีใช้กับแมพ](characters/academy-pets/README.md)
+
+![สัตว์เลี้ยงเดินตามผู้เล่นทั้งสามธีม](characters/academy-pets/Follow.gif)
+
 ## Forest Friends · สัตว์ใน Enchanted Forest
 
 ลิง จิ้งจอก กวาง กระต่าย และนกฮูก มีท่าพักและเคลื่อนที่ครบ 4 ทิศ เฟรมละ 48 × 64 พิกเซล

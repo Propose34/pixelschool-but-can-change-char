@@ -1,0 +1,21 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel School • Academy Pets</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1223;color:#f7f5ff;font:15px/1.5 system-ui,'Leelawadee UI',sans-serif;--hi:#ffcd80;--tint:#362948}main{max-width:1192px;margin:auto;padding:5vh 24px 30px}
+header,nav,.line,.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.line{justify-content:space-between}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,42px);letter-spacing:-1.7px}h2{font-size:23px;letter-spacing:-.6px}small,.hint{font-size:14px;color:#b4c0db}
+.brand{font-weight:800;letter-spacing:2px;font-size:12px;color:var(--hi)}.brand:before{content:'';display:inline-block;width:6px;height:6px;background:var(--hi);box-shadow:0 -5px var(--hi),0 5px var(--hi),-5px 0 var(--hi),5px 0 var(--hi);margin:0 15px 1px 5px}
+button{font:inherit;font-weight:600;color:inherit;cursor:pointer;border:1px solid #36415b;background:#192139;border-radius:11px;padding:10px 15px;transition:background .14s}button:hover,button:focus-visible{border-color:var(--hi);background:#263354}button[aria-pressed=true]{color:var(--hi);background:var(--tint);border-color:var(--hi)}nav span{font-size:12px;opacity:.75;margin-left:8px}section{display:grid;grid-template-columns:1.72fr 1fr;gap:24px;margin:24px 0}
+canvas{image-rendering:pixelated;display:block}#stage{width:100%;border-radius:16px;outline:1px solid #475477;cursor:crosshair;touch-action:none}
+#pets{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.option{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:0 3px 12px;min-width:0}.option[aria-pressed=true]:after{content:'✓';position:absolute;right:10px;top:6px}.option canvas{width:96px;height:80px;margin:4px 0}.option small{font-size:13px;font-weight:400}
+.line{margin:18px 0 6px}.controls{margin-top:18px}.controls button{font-size:14px;padding:8px 14px}.action{background:var(--hi);border-color:var(--hi);color:#12192c}.action:hover{background:#fff1c4}#desc{font-size:15px;color:var(--hi);font-weight:600}
+@media(max-width:960px){section{grid-template-columns:1.5fr 1fr;gap:15px}header{gap:16px}.option{font-size:13px}.option small{font-size:12px}}
+@media(max-width:760px){main{padding:20px 13px}section{display:flex;flex-direction:column;margin:14px 0;gap:19px}nav{gap:6px;width:100%}nav button{padding:9px 5px;flex:auto;font-size:13px}nav span{margin-left:3px}.option{padding-bottom:7px}#pets{grid-template-columns:repeat(3,1fr);gap:6px}.option small{display:none}.option canvas{margin:0;width:88px;height:auto}.option{font-size:12px}.controls{margin-top:9px;gap:6px}.controls button{font-size:12px;padding:8px}.line{margin:12px 0 4px}.hint{font-size:13px}h2{font-size:20px}#desc{font-size:13px}}
+@media(min-width:1000px){.option canvas{width:144px;height:120px}} </style>
+<main><header><div><div class="brand">PIXEL SCHOOL</div><h1>Academy Pets</h1></div><nav aria-label="เลือกธีม"></nav></header>
+<section><div><canvas id="stage" width="216" height="154" aria-label="สนามทดลองเดินกับสัตว์เลี้ยง"></canvas>
+<div class="line"><h2 id="name"></h2><span id="desc"></span></div>
+<p class="hint">แตะพื้นเพื่อเดิน หรือใช้ WASD / ปุ่มลูกศร</p>
+<div class="controls"><button id="auto" class="action">▶ เดินอัตโนมัติ</button><button id="snap">PNG</button><button id="idle">Idle sheet</button><button id="move">Move sheet</button></div></div>
+<div id="pets" role="group" aria-label="เลือกสัตว์เลี้ยง"></div></section></main>
+<script src="chibi.js"></script><script src="landscape.js"></script><script src="pets.js"></script><script src="follower.js"></script><script src="scene.js"></script><script src="demo.js"></script></html>

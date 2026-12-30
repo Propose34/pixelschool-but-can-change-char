@@ -1,0 +1,157 @@
+{
+  "width": 48,
+  "height": 64,
+  "anchor": [
+    24,
+    57
+  ],
+  "frames": 8,
+  "rows": [
+    "front",
+    "left",
+    "right",
+    "back"
+  ],
+  "fps": {
+    "idle": 4,
+    "move": 11
+  },
+  "pets": [
+    {
+      "id": "baby-dragon",
+      "name": "Baby Dragon",
+      "th": "มังกรน้อย",
+      "motion": "fly",
+      "theme": 0,
+      "folder": "assets/magic/baby-dragon"
+    },
+    {
+      "id": "astral-cat",
+      "name": "Astral Cat",
+      "th": "แมวเวทมนตร์",
+      "motion": "walk",
+      "theme": 0,
+      "folder": "assets/magic/astral-cat"
+    },
+    {
+      "id": "mini-griffin",
+      "name": "Mini Griffin",
+      "th": "กริฟฟินจิ๋ว",
+      "motion": "fly",
+      "theme": 0,
+      "folder": "assets/magic/mini-griffin"
+    },
+    {
+      "id": "crystal-unicorn",
+      "name": "Crystal Unicorn",
+      "th": "ยูนิคอร์นคริสตัล",
+      "motion": "walk",
+      "theme": 0,
+      "folder": "assets/magic/crystal-unicorn"
+    },
+    {
+      "id": "baby-phoenix",
+      "name": "Baby Phoenix",
+      "th": "ลูกนกฟีนิกซ์",
+      "motion": "fly",
+      "theme": 0,
+      "folder": "assets/magic/baby-phoenix"
+    },
+    {
+      "id": "leaf-fox",
+      "name": "Leaf Fox",
+      "th": "จิ้งจอกใบไม้",
+      "motion": "walk",
+      "theme": 1,
+      "folder": "assets/forest/leaf-fox"
+    },
+    {
+      "id": "mushroom-bunny",
+      "name": "Mushroom Bunny",
+      "th": "กระต่ายหมวกเห็ด",
+      "motion": "hop",
+      "theme": 1,
+      "folder": "assets/forest/mushroom-bunny"
+    },
+    {
+      "id": "flower-deer",
+      "name": "Flower Deer",
+      "th": "กวางเขาดอกไม้",
+      "motion": "walk",
+      "theme": 1,
+      "folder": "assets/forest/flower-deer"
+    },
+    {
+      "id": "moss-turtle",
+      "name": "Moss Turtle",
+      "th": "เต่าที่มีสวนบนกระดอง",
+      "motion": "walk",
+      "theme": 1,
+      "folder": "assets/forest/moss-turtle"
+    },
+    {
+      "id": "acorn-squirrel",
+      "name": "Acorn Squirrel",
+      "th": "กระรอกลูกโอ๊ก",
+      "motion": "hop",
+      "theme": 1,
+      "folder": "assets/forest/acorn-squirrel"
+    },
+    {
+      "id": "blossom-axolotl",
+      "name": "Blossom Axolotl",
+      "th": "แอกโซลอเติลดอกไม้",
+      "motion": "hop",
+      "theme": 1,
+      "folder": "assets/forest/blossom-axolotl"
+    },
+    {
+      "id": "galaxy-whale",
+      "name": "Galaxy Whale",
+      "th": "วาฬกาแล็กซี",
+      "motion": "float",
+      "theme": 2,
+      "folder": "assets/space/galaxy-whale"
+    },
+    {
+      "id": "moon-bunny",
+      "name": "Moon Bunny",
+      "th": "กระต่ายดวงจันทร์",
+      "motion": "hop",
+      "theme": 2,
+      "folder": "assets/space/moon-bunny"
+    },
+    {
+      "id": "saturn-cat",
+      "name": "Saturn Cat",
+      "th": "แมววงแหวนดาวเสาร์",
+      "motion": "float",
+      "theme": 2,
+      "folder": "assets/space/saturn-cat"
+    },
+    {
+      "id": "star-jellyfish",
+      "name": "Star Jellyfish",
+      "th": "แมงกะพรุนดวงดาว",
+      "motion": "float",
+      "theme": 2,
+      "folder": "assets/space/star-jellyfish"
+    },
+    {
+      "id": "comet-penguin",
+      "name": "Comet Penguin",
+      "th": "เพนกวินดาวหาง",
+      "motion": "walk",
+      "theme": 2,
+      "folder": "assets/space/comet-penguin"
+    },
+    {
+      "id": "alien-slime",
+      "name": "Alien Slime",
+      "th": "สไลม์เอเลี่ยน",
+      "motion": "bounce",
+      "theme": 2,
+      "folder": "assets/space/alien-slime"
+    }
+  ]
+}
