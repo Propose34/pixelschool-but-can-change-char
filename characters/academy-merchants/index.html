@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixel School · Academy Merchants</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101226;color:#fff1d4;font:16px/1.5 system-ui,"Leelawadee UI",sans-serif}main{max-width:1176px;margin:auto;padding:30px 22px}
+h1,h2{font-family:Georgia,serif;margin:0}h1{font-size:clamp(28px,4vw,45px);line-height:1.2}small{font:bold 12px monospace;letter-spacing:2px;color:#ffc36e}header,nav,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,nav{justify-content:space-between}
+button{font:inherit;font-weight:600;color:inherit;background:#212842;border:1px solid #444964;border-radius:9px;padding:9px 14px;cursor:pointer}
+button:focus-visible,button:hover{border-color:#ffc776}button[aria-pressed=true],#sheet{background:#ffd28a;border-color:#ffe6af;color:#291a33}
+#cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:25px 0 18px}
+#cast button{border:2px solid #353858;text-align:left;padding:0;overflow:hidden;border-radius:17px;background:#1a2038;color:var(--accent)}
+#cast button:hover,#cast button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 4px var(--accent)}
+canvas{display:block;width:100%;image-rendering:pixelated}
+.caption{display:block;padding:12px 16px}strong{font:700 24px Georgia}em{display:block;color:#e0dcf1;font-style:normal;font-size:14px;font-weight:500}
+#speech{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:1px solid #353858;border-radius:12px;background:#191f37;padding:12px 16px;margin-bottom:16px}#speech b{color:#ffce83}#chat{margin-left:auto}#actions{margin:18px 0}#actions button[aria-pressed=true]{background:#acedd3;border-color:#acedd3}
+p{font-size:14px;color:#bbbcd6}#frame{color:#b6d9fd;font:600 15px monospace;min-width:48px}
+@media(max-width:760px){main{padding:14px 10px}header,nav{gap:10px}#cast{grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0;gap:10px}#cast button[aria-pressed=true]{grid-column:1/-1;order:-1}#cast button[aria-pressed=true] canvas{max-width:390px;margin:auto}.caption{padding:8px 10px}strong{font-size:18px}em{font-size:12px}button{font-size:14px;padding:7px 10px}#speech{padding:10px;gap:8px;font-size:14px}#chat{margin-left:0}#actions{gap:5px;margin-top:12px}#actions button{padding:7px 8px}}
+</style>
+<main><header><div><small>PIXEL SCHOOL / NPC</small><h1>Academy Merchants</h1></div>
+<div class="row"><span id="frame"></span><button id="play">หยุด</button><button id="next">+1 เฟรม</button><button id="cart">รถม้าป่า</button></div></header>
+<div id="cast"></div>
+<div id="speech"><b id="who"></b><span id="line" aria-live="polite"></span><button id="chat">คุยต่อ · E</button></div>
+<div class="row" id="actions"></div>
+<nav><div class="row" id="directions"></div><div class="row"><button id="png">PNG พื้นใส</button><button id="sheet">Sprite sheet ↓</button></div></nav>
+<p>เลือกตัวละครเพื่อดูท่าเฉพาะตัว กดลูกศรเพื่อหันตัว หรือกด E เพื่อคุย • ไฟล์ที่บันทึกมีเฉพาะ NPC พื้นใส เฟรมละ 48 × 64 px</p>
+</main><script src="caravan.js"></script><script src="landscape.js"></script><script src="merchants.js"></script><script src="scene.js"></script><script src="demo.js"></script></html>

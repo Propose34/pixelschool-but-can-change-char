@@ -59,6 +59,17 @@
 
 ![พ่อค้ากับรถม้าป่าดอกไม้](characters/merchant-caravan/Forest-Market.gif)
 
+## NPC ร้านค้า
+
+| เดโม | มีอะไรให้ลอง | ไฟล์ |
+| --- | --- | --- |
+| [Academy Merchants](characters/academy-merchants/) | แม่มด หุ่นยนต์ และพ่อค้าเอลฟ์ กด E เพื่อดูบทพูดกับท่าประจำตัว | [ดาวน์โหลด HTML](https://github.com/Propose34/pixelschool-but-can-change-char/raw/refs/heads/main/characters/academy-merchants/Academy-Merchants.html) |
+| [NPC Cycle](characters/npc-cycle/) | แม่มดขี่ไม้กวาด หุ่นยนต์ใช้ไอพ่น เลือกเวลาจอดขายของและลองบิน 4 ทิศ | [ดาวน์โหลด HTML](https://github.com/Propose34/pixelschool-but-can-change-char/raw/refs/heads/main/characters/npc-cycle/NPC-Cycle.html) |
+
+ถ้าจะใช้ท่าบินกับท่าขายของในเกมเดียวกัน ใช้ [ชีต Magic และ Space ใน NPC Cycle](characters/npc-cycle/assets) ได้เลย ส่วน [พ่อค้าเอลฟ์](characters/academy-merchants/assets/forest) ใช้คู่กับรถม้าป่าดอกไม้
+
+![แม่มดกับหุ่นยนต์ขณะบิน](characters/npc-cycle/Flight.gif)
+
 ## งานก่อนหน้า
 
 [หน้าเลือกรุ่น](characters/index.html) รวมทางเข้า Chibi Realms กับรุ่นก่อนหน้า

@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixel School · Merchant Routes</title><style>
+*{box-sizing:border-box}body{margin:0;background:#101328;color:#fff0d5;font:16px/1.45 system-ui,"Leelawadee UI",sans-serif}
+main{max-width:1200px;padding:28px 24px;margin:auto}small{color:#ffd085;letter-spacing:2px;font:bold 12px monospace}
+h1,h2{margin:0;font:700 44px/1.25 Georgia}h2{font-size:24px}header,nav,footer,.row,.title{display:flex;align-items:center;flex-wrap:wrap;gap:8px}header,nav,footer,.title{justify-content:space-between}
+button,select{border:1px solid #434967;background:#202942;color:#faf2dc;font:inherit;font-weight:600;border-radius:9px;cursor:pointer;padding:8px 13px}
+button[aria-pressed=true],#save{background:#ffd081;color:#201633;border-color:#ffebc4}button:hover,select:hover{border-color:#ffe9b6}
+section{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+article{overflow:hidden;border:1px solid #48466b;border-radius:16px;background:#1c2340}
+canvas{display:block;width:100%;image-rendering:pixelated}.title{padding:12px 16px;color:#efaddb}article+article .title{color:#8ceaff}
+.title span,p{color:#ccd0e0;font-size:14px}#phases{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:14px 0 10px}#phases button{padding-inline:1px;font-size:14px}
+input{accent-color:#ffe09b;flex:1;min-width:60px}output{font:14px monospace}nav,footer{margin-top:20px}footer{padding-top:18px;border-top:1px solid #424061}#manual[hidden],#schedule[hidden]{display:none}#manual{margin-top:15px}
+@media(max-width:760px){main{padding:14px 10px}header,footer,nav{gap:12px}button,select{padding:7px 9px;font-size:14px}h1{font-size:31px}h2{font-size:18px}section{margin:14px 0;gap:8px;grid-template-columns:1fr}article{max-width:480px;width:100%;margin:auto}.title{padding:5px 10px}.title span,p{font-size:12px}#phases{grid-template-columns:repeat(4,1fr)}#phases button{font-size:12px}.row{gap:5px} }
+</style>
+<main><header><div><small>PIXEL SCHOOL / NPC</small><h1>Merchant Routes</h1></div>
+<div class="row"><button id="cycle">วงจร NPC</button><button id="fly">ลองบิน 4 ทิศ</button><button id="pause">หยุด</button></div></header>
+<section><article><canvas id="magic" width="288" height="168"></canvas><div class="title"><h2>Magic</h2><span>ยายม่านหมอก · ไม้กวาดบิน</span></div></article>
+<article><canvas id="space" width="288" height="168"></canvas><div class="title"><h2>Space</h2><span>KIP-07 · ไอพ่นคู่</span></div></article></section>
+<div id="schedule"><div id="phases"></div><div class="row"><input aria-label="เวลาในรอบ" type="range" min="0" max="11199" step="1" id="time"><output id="stamp"></output></div></div>
+<div id="manual" hidden class="row"></div>
+<nav><div class="row"><label for="stay">เวลาวางขาย</label><select id="stay"><option value="4">4 วินาที</option><option value="10">10 วินาที</option><option value="30">30 วินาที</option></select><button id="restart">เริ่มรอบใหม่</button></div><button id="step">+ 0.1 วินาที</button></nav>
+<footer><div class="row"><select id="who" aria-label="เลือกตัวละคร"><option value="magic">ยายม่านหมอก</option><option value="space">KIP-07</option></select><select id="act" aria-label="เลือกท่า"><option value="fly">บิน</option><option value="launch">ขึ้นบิน</option><option value="land">ลงจอด</option></select></div><button id="save">Sprite sheet ↓</button></footer>
+<p>กดชื่อช่วงเพื่อข้ามไปดู หรือใช้ลูกศร / WASD เพื่อทดลองบินเอง · เฟรมละ 48 × 64 px พื้นใส</p></main>
+<script src="caravan.js"></script><script src="merchants.js"></script><script src="landscape.js"></script><script src="cycle.js"></script><script src="scene.js"></script><script src="demo.js"></script></html>
