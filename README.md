@@ -49,6 +49,14 @@
 
 ![สัตว์เลี้ยงเดินตามผู้เล่นทั้งสามธีม](characters/academy-pets/Follow.gif)
 
+## Sky Guardians · ฟีนิกซ์และวาฬกาแล็กซี
+
+ตัวเต็มวัยแยกจาก Academy Pets มีท่าลอยตัวและเคลื่อนที่ 4 ทิศ ท่าละ 16 เฟรม เลือกใช้สไปรต์แบบมีหรือไม่มีเอฟเฟกต์ได้
+
+[ดาวน์โหลดเดโมออฟไลน์](https://github.com/Propose34/pixelschool-but-can-change-char/raw/refs/heads/main/characters/sky-guardians/Sky-Guardians.html) · [ดูภาพ 4 มุม](characters/sky-guardians/Views.png) · [PNG และ Sprite sheets](characters/sky-guardians/assets) · [วิธีใช้ในเกม](characters/sky-guardians/README.md)
+
+![นกฟีนิกซ์บินและวาฬกาแล็กซีว่ายในอวกาศ](characters/sky-guardians/Preview.gif)
+
 ## Forest Friends · สัตว์ใน Enchanted Forest
 
 ลิง จิ้งจอก กวาง กระต่าย และนกฮูก มีท่าพักและเคลื่อนที่ครบ 4 ทิศ เฟรมละ 48 × 64 พิกเซล

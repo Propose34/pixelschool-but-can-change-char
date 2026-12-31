@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sky Guardians · Pixel School</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fbf5ff;background:#0c1022;font:15px/1.45 system-ui,'Leelawadee UI',sans-serif;--tone:#ffce80;--tile:#3c273b}
+main{max-width:1120px;margin:0 auto;padding:4vh 24px 26px}header,.row,.group,.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row,.toolbar{justify-content:space-between}
+h1,h2,p{margin:0}h1{font:700 clamp(32px,4vw,44px) Georgia,serif;letter-spacing:-1px;margin-top:4px}h2{font-size:24px;letter-spacing:-.6px}
+.brand{font-size:12px;letter-spacing:2px;color:var(--tone);font-weight:750}.brand:before{display:inline-block;content:'';background:var(--tone);width:6px;height:6px;margin:0 16px 2px 6px;box-shadow:0 -5px var(--tone),0 5px var(--tone),5px 0 var(--tone),-5px 0 var(--tone)}
+button{font:inherit;font-weight:600;border:1px solid #344160;color:inherit;border-radius:10px;cursor:pointer;padding:9px 15px;background:#1a213b}
+button:hover,button:focus-visible{border-color:var(--tone)}button[aria-pressed=true]{background:var(--tile);border-color:var(--tone);color:var(--tone)}
+canvas{image-rendering:pixelated;display:block}#choice button{padding:2px 17px 2px 3px;display:flex;align-items:center;gap:5px}
+#stage{width:100%;border-radius:14px;cursor:crosshair;touch-action:none;outline:1px solid #464567}#choice canvas{width:64px;height:auto}
+section{display:grid;grid-template-columns:2.28fr 1fr;gap:24px;margin:25px 0 19px}
+aside{border:1px solid #2f3755;border-radius:14px;background:#12192f;padding:21px;display:flex;flex-direction:column;gap:16px}
+aside .group{gap:6px}aside button{flex:auto;padding:9px 6px;font-size:14px}small,p,.hint{color:#abb8d9;font-size:14px}
+label{display:block;font-size:13px;color:#bec9e7;margin:0 0 7px;font-weight:600}#theme{color:var(--tone);font-size:13px;font-weight:bold}
+#directions{display:grid;grid-template-columns:repeat(4,1fr)}
+#download{color:#101526;background:var(--tone);border:none}.toolbar{margin-top:16px}.toolbar button{font-size:14px;padding:8px 13px}
+#count{font:14px monospace;color:#c2cfeb}.line{height:1px;background:#2c3652}
+#strip{display:grid;grid-template-columns:repeat(16,1fr);gap:4px}
+#strip button{padding:0;min-width:0;border-radius:6px;overflow:hidden}#strip canvas{width:100%}
+footer{margin-top:10px}#play{min-width:82px}
+@media(max-width:930px){section{grid-template-columns:1fr;gap:14px}aside{display:grid;grid-template-columns:1fr 1fr;gap:12px}.line{display:none}aside>div:last-child{grid-column:1/-1}main{max-width:750px}.toolbar{gap:8px}}
+@media(max-width:610px){main{padding:18px 12px}header{gap:16px}#choice{width:100%;gap:6px}#choice button{flex:1;justify-content:center;padding:2px 5px;font-size:14px}#choice canvas{width:50px}section{margin:14px 0}aside{display:flex;gap:12px;padding:14px}aside>div:first-child{display:flex;align-items:center;justify-content:space-between}h2{font-size:20px}.toolbar button{padding:7px 9px;font-size:13px}.toolbar .group{gap:5px}#strip{grid-template-columns:repeat(8,1fr)}.hint{font-size:13px}}
+</style></head><body>
+<main>
+<header><div><div class="brand">PIXEL SCHOOL</div><h1>Sky Guardians</h1></div><div id="choice" class="group" aria-label="เลือกตัวละคร"></div></header>
+<section>
+<div>
+<canvas id="stage" width="240" height="148" aria-label="พื้นที่ลองบิน"></canvas>
+<div class="toolbar"><div class="group"><button id="play">หยุด</button><button id="next">เฟรมถัดไป</button><button id="reset">กลับจุดเริ่ม</button></div><span id="count"></span></div>
+<p style="margin-top:12px" class="hint">แตะในฉากหรือใช้ WASD / ปุ่มลูกศรเพื่อเคลื่อนที่</p>
+</div>
+<aside>
+<div><div id="theme"></div><h2 id="title"></h2></div>
+<div class="line"></div>
+<div><label>ท่าทาง</label><div class="group"><button id="idle">ลอยตัว</button><button id="move">บิน</button></div></div>
+<div><label>มุมมอง</label><div class="group" id="directions"></div></div>
+<div class="group"><button id="fx" aria-pressed="true">ประกายไฟ</button><button id="sky" aria-pressed="true">ฉากหลัง</button></div>
+<div class="line"></div>
+<div><label>ดาวน์โหลดภาพพื้นใส</label><div class="group"><button id="single">PNG</button><button id="download">↓ Sprite sheet</button></div></div>
+</aside></section>
+<div id="strip" aria-label="เลือกเฟรม"></div><footer><small>96 × 80 px &nbsp; · &nbsp; 16 frames &nbsp; · &nbsp; 4 directions</small></footer>
+</main><script src="guardians.js"></script><script src="sky.js"></script><script src="demo.js"></script></body></html>
